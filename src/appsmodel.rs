@@ -8,6 +8,8 @@ use libflatpak::{Installation, RefKind};
 use appsmodel::AppsRoles;
 use cxx_qt_lib::QString;
 
+use cxx_kde_frameworks::ki18n::i18n;
+
 use std::path::PathBuf;
 
 #[cxx_qt::bridge]
@@ -79,7 +81,7 @@ impl Default for AppsModelRust {
 
         apps.push(App {
             id: String::from("global"),
-            name: String::from("Global"),
+            name: i18n("Global").to_string(),
             location: String::default(),
         });
 
