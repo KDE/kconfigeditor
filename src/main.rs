@@ -13,11 +13,15 @@ mod util;
 
 use std::fs;
 
+use cxx_kde_frameworks::kcoreaddons::{KAboutData, License};
+
 use cxx_kde_frameworks::ki18n::i18n;
 use cxx_kde_frameworks::ki18n::KLocalizedString;
+
 use cxx_qt_lib::{
     CaseSensitivity, QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QStringList, QUrl,
 };
+
 use cxx_qt_lib_extras::{QCommandLineOption, QCommandLineParser};
 
 use crate::config::Group;
@@ -25,8 +29,6 @@ use crate::config::Kcfg;
 use crate::kconfig::KConfig;
 use crate::kconfig::OpenFlags;
 use crate::kconfiggroup::KConfigGroup;
-
-use cxx_kde_frameworks::ki18n;
 
 fn groups_for_file(schemas: &Vec<Kcfg>, file_name: &str) -> Vec<Group> {
     schemas
@@ -169,6 +171,16 @@ fn main() {
 
     KLocalizedString::set_application_domain(&QByteArray::from("kconfigeditor"));
 
+    let mut about = KAboutData::from(
+        QString::from("configeditor"),
+        i18n("Config Editor"),
+        QString::from("0.1"),
+        i18n("Graphical configuration editor"),
+        License::GPL,
+    );
+
+    KAboutData::set_application_data(&about);
+
     let mut parser = QCommandLineParser::default();
     let mut check_files_option = QCommandLineOption::from(&QString::from("check-files"));
     check_files_option.set_description(&i18n("Check system kcfg files for completeness."));
@@ -176,7 +188,8 @@ fn main() {
     let mut self_test_option = QCommandLineOption::from(&QString::from("self-test"));
     self_test_option.set_description(&i18n("Internal, for testing."));
     parser.add_option(&self_test_option);
-    parser.add_help_option();
+
+    about.as_mut().unwrap().setup_command_line(&mut parser);
 
     // TODO put QGuiApplication::arguments() in cxx-qt
     let mut args = QStringList::default();
