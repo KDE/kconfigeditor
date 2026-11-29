@@ -3,7 +3,6 @@
 
 #pragma once
 
-#include <QQmlApplicationEngine>
 #include <QVariant>
 
 #include <KConfig>
@@ -35,5 +34,3 @@ QString readPathEntry(const QString &file, const QString &group, const QString &
 QVariant readIntListEntryAsVariant(const QString &file, const QString &group, const QString &key, const QString &defaultValueString);
 
 void doSelfTest();
-
-void setupI18n(QQmlApplicationEngine *engine);

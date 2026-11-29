@@ -15,11 +15,14 @@ use std::fs;
 
 use cxx_kde_frameworks::kcoreaddons::{KAboutData, License};
 
-use cxx_kde_frameworks::ki18n::i18n;
-use cxx_kde_frameworks::ki18n::KLocalizedString;
+use cxx_kde_frameworks::ki18n;
+use cxx_kde_frameworks::ki18n::{i18n, KLocalizedString};
+
+use cxx_qt::casting::Upcast;
 
 use cxx_qt_lib::{
-    CaseSensitivity, QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QStringList, QUrl,
+    CaseSensitivity, QByteArray, QGuiApplication, QQmlApplicationEngine, QQmlEngine, QString,
+    QStringList, QUrl,
 };
 
 use cxx_qt_lib_extras::{QCommandLineOption, QCommandLineParser};
@@ -206,9 +209,7 @@ fn main() {
 
     let mut engine = QQmlApplicationEngine::new();
 
-    unsafe {
-        util::setup_i18n(engine.as_mut_ptr());
-    }
+    ki18n::setup_localized_context(engine.pin_mut().upcast_pin());
 
     if let Some(engine) = engine.as_mut() {
         engine.load(&QUrl::from("qrc:/qt/qml/org/kde/configeditor/qml/main.qml"));

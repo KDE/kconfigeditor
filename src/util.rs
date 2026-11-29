@@ -35,10 +35,6 @@ mod ffi {
         include!("helper.h");
         #[rust_name = "self_test"]
         pub fn doSelfTest();
-
-        #[rust_name = "setup_i18n"]
-        pub unsafe fn setupI18n(engine: *mut QQmlApplicationEngine);
-
     }
 }
 
@@ -61,7 +57,6 @@ fn kcfg_dirs(location: &QString) -> QStringList {
 
 use ffi::find_all_unique_files;
 pub use ffi::self_test;
-pub use ffi::setup_i18n;
 
 pub fn find_kcfg_files(location: &QString) -> QStringList {
     let mut patterns = QStringList::default();

@@ -6,9 +6,6 @@
 #include <QCoreApplication>
 #include <QTimer>
 
-#include <KLocalizedQmlContext>
-#include <KLocalizedString>
-
 using namespace std::literals;
 
 QString readPathEntry(const QString &file, const QString &group, const QString &key, const QString &defaultValue)
@@ -31,9 +28,4 @@ QVariant readIntListEntryAsVariant(const QString &file, const QString &group, co
 void doSelfTest()
 {
     QTimer::singleShot(std::chrono::milliseconds(500), qApp, &QCoreApplication::quit);
-}
-
-void setupI18n(QQmlApplicationEngine *engine)
-{
-    KLocalization::setupLocalizedContext(engine);
 }
