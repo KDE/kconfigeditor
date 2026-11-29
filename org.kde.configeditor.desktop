@@ -2,9 +2,17 @@
 # SPDX-FileCopyrightText: 2026 Nicolas Fella <nicolas.fella@gmx.de>
 [Desktop Entry]
 Name=Config Editor
+Name[ca]=Editor de configuració
+Name[nl]=Configuratiebewerker
+Name[pt_BR]=Editor de configuração
+Name[uk]=Редактор налаштувань
 Exec=configeditor
 Icon=org.kde.configeditor
 Type=Application
 Comment=Edit configuration files
+Comment[ca]=Edita fitxers de configuració
+Comment[nl]=Configuratiebestanden bewerken
+Comment[pt_BR]=Edita arquivos de configuração
+Comment[uk]=Редагування файлів налаштувань
 Categories=Qt;KDE;System;
 X-KDE-FormFactor=desktop;tablet;handset;
