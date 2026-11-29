@@ -9,13 +9,25 @@
   <project_license>GPL-2.0+</project_license>
   <launchable type="desktop-id">org.kde.configeditor.desktop</launchable>
   <name>KConfigEditor</name>
+  <name xml:lang="ca">KConfigEditor</name>
+  <name xml:lang="nl">KConfigEditor</name>
+  <name xml:lang="pt-BR">KConfigEditor</name>
+  <name xml:lang="uk">KConfigEditor</name>
   <summary>Configuration Editor</summary>
+  <summary xml:lang="ca">Editor de configuració</summary>
+  <summary xml:lang="nl">Configuratiebewerker</summary>
+  <summary xml:lang="pt-BR">Editor de configuração</summary>
+  <summary xml:lang="uk">Редактор налаштувань</summary>
   <developer id="org.kde">
     <name>KDE</name>
     <url>https://kde.org</url>
   </developer>
   <description>
     <p>A graphical editor for configuration files</p>
+    <p xml:lang="ca">Un editor gràfics per a fitxers de configuració</p>
+    <p xml:lang="nl">Een grafische bewerker voor configuratiebestanden</p>
+    <p xml:lang="pt-BR">Um editor gráfico para arquivos de configuração</p>
+    <p xml:lang="uk">Редактор файлів налаштувань з графічним інтерфейсом</p>
   </description>
   <url type="homepage">https://minuet.kde.org</url>
   <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?product=kconfigeditor</url>
