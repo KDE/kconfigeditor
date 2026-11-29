@@ -18,6 +18,8 @@ use cxx_kde_frameworks::kcoreaddons::{KAboutData, License};
 use cxx_kde_frameworks::ki18n;
 use cxx_kde_frameworks::ki18n::{i18n, KLocalizedString};
 
+use cxx_kde_frameworks::kcrash::KCrash;
+
 use cxx_qt::casting::Upcast;
 
 use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QStringList, QUrl};
@@ -179,6 +181,8 @@ fn main() {
     );
 
     KAboutData::set_application_data(&about);
+
+    KCrash::initialize();
 
     let mut parser = QCommandLineParser::default();
     let mut check_files_option = QCommandLineOption::from(&QString::from("check-files"));
