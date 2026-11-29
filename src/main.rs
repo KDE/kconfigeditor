@@ -24,7 +24,7 @@ use cxx_qt::casting::Upcast;
 
 use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QStringList, QUrl};
 
-use cxx_qt_lib_extras::{QCommandLineOption, QCommandLineParser};
+use cxx_qt_lib_extras::{QCommandLineOption, QCommandLineOptionFlag, QCommandLineParser};
 
 use crate::config::Group;
 use crate::config::Kcfg;
@@ -190,6 +190,7 @@ fn main() {
     parser.add_option(&check_files_option);
     let mut self_test_option = QCommandLineOption::from(&QString::from("self-test"));
     self_test_option.set_description(&i18n("Internal, for testing."));
+    self_test_option.set_flags(QCommandLineOptionFlag::HiddenFromHelp.into());
     parser.add_option(&self_test_option);
 
     about.as_mut().unwrap().setup_command_line(&mut parser);
