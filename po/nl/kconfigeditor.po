@@ -1,0 +1,53 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kconfigeditor package.
+#
+# SPDX-FileCopyrightText: 2026 freek <freekdekruijf@kde.nl>
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-27 21:12+0000\n"
+"PO-Revision-Date: 2026-11-28 14:39+0100\n"
+"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 26.04.1\n"
+
+#: qml/AppsPage.qml:14
+#, kde-format
+msgid "Apps"
+msgstr "Toepassingen"
+
+#: qml/BaseDelegate.qml:54
+#, kde-format
+msgid "Revert to default"
+msgstr "Terugkeren naar standaard"
+
+#: qml/EntriesPage.qml:16
+#, kde-format
+msgid "Entries"
+msgstr "Items"
+
+#: qml/FilesPage.qml:18
+#, kde-format
+msgid "Files"
+msgstr "Bestanden"
+
+#: qml/GroupsPage.qml:18
+#, kde-format
+msgid "Groups"
+msgstr "Groepen"
+
+#: src/main.rs:174
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "Controleer de kcfg-bestanden van het systeem op volledigheid."
+
+#: src/main.rs:177
+#, kde-format
+msgid "Internal, for testing."
+msgstr "Intern, voor testen."

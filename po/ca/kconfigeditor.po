@@ -1,0 +1,55 @@
+# Translation of kconfigeditor.po to Catalan
+# Copyright (C) 2026 This_file_is_part_of_KDE
+# This file is distributed under the license LGPL version 2.1 or
+# version 3 or later versions approved by the membership of KDE e.V.
+#
+# SPDX-FileCopyrightText: 2026 Josep M. Ferrer <txemaq@gmail.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-27 21:12+0000\n"
+"PO-Revision-Date: 2026-11-28 09:51+0100\n"
+"Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
+"Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 25.04.0\n"
+
+#: qml/AppsPage.qml:14
+#, kde-format
+msgid "Apps"
+msgstr "Aplicacions"
+
+#: qml/BaseDelegate.qml:54
+#, kde-format
+msgid "Revert to default"
+msgstr "Reverteix a la predeterminada"
+
+#: qml/EntriesPage.qml:16
+#, kde-format
+msgid "Entries"
+msgstr "Entrades"
+
+#: qml/FilesPage.qml:18
+#, kde-format
+msgid "Files"
+msgstr "Fitxers"
+
+#: qml/GroupsPage.qml:18
+#, kde-format
+msgid "Groups"
+msgstr "Grups"
+
+#: src/main.rs:174
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "Comprova la integritat dels fitxers «kcfg» del sistema."
+
+#: src/main.rs:177
+#, kde-format
+msgid "Internal, for testing."
+msgstr "Intern, per a proves."
