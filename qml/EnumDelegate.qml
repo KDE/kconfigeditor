@@ -18,6 +18,8 @@ BaseDelegate {
     innerItem: ComboBox {
         id: enumCombo
 
+        currentValue: enumDelegate.value
+
         model: enumDelegate.choices
     }
 }

@@ -409,7 +409,12 @@ impl entrymodel::EntryModel {
                             &QString::from(key),
                             default_value.value_or_default(),
                         )),
-                        Type::Enum => QVariant::default(),
+                        Type::Enum => QVariant::from(&read_entry_string(
+                            &self.file_name,
+                            &self.group_name,
+                            &QString::from(key),
+                            &default_value.value_or_default(),
+                        )),
                         Type::PathList => QVariant::default(),
                         Type::Path => QVariant::from(&read_entry_path(
                             &self.file_name,
