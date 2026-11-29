@@ -42,4 +42,17 @@ kde_configure_git_pre_commit_hook(CHECKS CLANG_FORMAT)
 
 enable_testing()
 
+find_program(APPSTREAMCLI appstreamcli)
+function(appstreamtest)
+    if(TEST appstreamtest)
+        # already configured
+    elseif(APPSTREAMCLI)
+        add_test(NAME appstreamtest COMMAND ${CMAKE_COMMAND} -DAPPSTREAMCLI=${APPSTREAMCLI} -DINSTALL_FILES=${CMAKE_BINARY_DIR}/install_manifest.txt -P ${ECM_KDE_MODULE_DIR}/appstreamtest.cmake)
+    else()
+        message(STATUS "Could not set up the appstream test. appstreamcli is missing.")
+    endif()
+endfunction()
+
+appstreamtest()
+
 add_test(NAME kconfigeditor-self-test COMMAND configeditor --self-test)
