@@ -157,7 +157,7 @@ impl groupsmodel::GroupsModel {
             .map(|group| group.name.clone())
             .collect::<HashSet<_>>()
             .iter()
-            .map(|s| QString::from(s))
+            .map(QString::from)
             .collect();
 
         self.end_reset_model();

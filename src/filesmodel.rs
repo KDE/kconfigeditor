@@ -130,7 +130,7 @@ impl filesmodel::FilesModel {
                 .flat_map(|file| file.name)
                 .collect::<HashSet<_>>()
                 .iter()
-                .map(|s| QString::from(s))
+                .map(QString::from)
                 .collect::<Vec<_>>(),
         );
 

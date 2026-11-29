@@ -40,18 +40,18 @@ mod ffi {
 
 fn kcfg_dirs(location: &QString) -> QStringList {
     if location.is_empty() {
-        return QStandardPaths::locate_all(
+        QStandardPaths::locate_all(
             QStandardPathsStandardLocation::GenericDataLocation,
             &QString::from("config.kcfg"),
             QStandardPathsLocateOption::LocateDirectory.into(),
-        );
+        )
     } else {
         let mut path = PathBuf::new();
-        path.push(&location.to_string());
+        path.push(location.to_string());
         path.push("share");
         path.push("config.kcfg");
 
-        return QStringList::from(&QString::from(path.to_str().unwrap()));
+        QStringList::from(&QString::from(path.to_str().unwrap()))
     }
 }
 
@@ -64,5 +64,5 @@ pub fn find_kcfg_files(location: &QString) -> QStringList {
 
     let dirs = kcfg_dirs(location);
 
-    return find_all_unique_files(&dirs, &patterns);
+    find_all_unique_files(&dirs, &patterns)
 }

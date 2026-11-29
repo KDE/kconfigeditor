@@ -123,7 +123,7 @@ pub fn parse(path: &str) -> Option<Kcfg> {
 
 impl Label {
     pub fn label(&self) -> &str {
-        return &self.0;
+        &self.0
     }
 }
 

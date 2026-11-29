@@ -20,10 +20,7 @@ use cxx_kde_frameworks::ki18n::{i18n, KLocalizedString};
 
 use cxx_qt::casting::Upcast;
 
-use cxx_qt_lib::{
-    CaseSensitivity, QByteArray, QGuiApplication, QQmlApplicationEngine, QQmlEngine, QString,
-    QStringList, QUrl,
-};
+use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QStringList, QUrl};
 
 use cxx_qt_lib_extras::{QCommandLineOption, QCommandLineParser};
 
@@ -33,7 +30,7 @@ use crate::kconfig::KConfig;
 use crate::kconfig::OpenFlags;
 use crate::kconfiggroup::KConfigGroup;
 
-fn groups_for_file(schemas: &Vec<Kcfg>, file_name: &str) -> Vec<Group> {
+fn groups_for_file(schemas: &[Kcfg], file_name: &str) -> Vec<Group> {
     schemas
         .iter()
         .filter(|&config| config.kcfgfile.is_some())
@@ -47,12 +44,11 @@ fn groups_for_file(schemas: &Vec<Kcfg>, file_name: &str) -> Vec<Group> {
                 .unwrap_or_default()
                 == file_name
         })
-        .map(|config| config.group.clone())
-        .flatten()
+        .flat_map(|config| config.group.clone())
         .collect()
 }
 
-fn file_names_from_schemas(schemas: &Vec<Kcfg>) -> Vec<String> {
+fn file_names_from_schemas(schemas: &[Kcfg]) -> Vec<String> {
     schemas
         .iter()
         .flat_map(|config| config.kcfgfile.clone())
@@ -60,7 +56,7 @@ fn file_names_from_schemas(schemas: &Vec<Kcfg>) -> Vec<String> {
         .collect()
 }
 
-fn print_missing_files(schemas: &Vec<Kcfg>) {
+fn print_missing_files(schemas: &[Kcfg]) {
     let config_files = fs::read_dir(std::env::var("HOME").unwrap() + "/.config/").unwrap();
 
     for config_file in config_files {
@@ -78,13 +74,13 @@ fn print_missing_files(schemas: &Vec<Kcfg>) {
         ) {
             println!(
                 "{}",
-                &config_file.unwrap().file_name().into_string().unwrap()
+                config_file.unwrap().file_name().into_string().unwrap()
             );
         }
     }
 }
 
-fn missing_keys_in_group(schemas: &Vec<Kcfg>, group: &KConfigGroup) -> Vec<String> {
+fn missing_keys_in_group(schemas: &[Kcfg], group: &KConfigGroup) -> Vec<String> {
     let keys = group.key_list();
 
     let group_schemas = unsafe {
@@ -98,16 +94,16 @@ fn missing_keys_in_group(schemas: &Vec<Kcfg>, group: &KConfigGroup) -> Vec<Strin
         if group.entry.is_none() {
             return false;
         }
-        return group
+        group
             .entry
             .clone()
             .unwrap()
             .iter()
             .find(|entry| {
-                &key.to_string() == &entry.name.clone().unwrap_or_default()
-                    || &key.to_string() == &entry.key.clone().unwrap_or_default()
+                key.to_string() == entry.name.clone().unwrap_or_default()
+                    || key.to_string() == entry.key.clone().unwrap_or_default()
             })
-            .is_some();
+            .is_some()
     };
 
     keys.iter()
@@ -121,7 +117,7 @@ fn missing_keys_in_group(schemas: &Vec<Kcfg>, group: &KConfigGroup) -> Vec<Strin
         .collect()
 }
 
-fn print_missing_keys(schemas: &Vec<Kcfg>) {
+fn print_missing_keys(schemas: &[Kcfg]) {
     let config_files = fs::read_dir(std::env::var("HOME").unwrap() + "/.config/").unwrap();
 
     for config_file in config_files {
@@ -137,7 +133,7 @@ fn print_missing_keys(schemas: &Vec<Kcfg>) {
             let config = KConfig::from(&QString::from(file_name), OpenFlags::NoGlobals);
 
             for group_name in config.group_list().iter() {
-                let group = config.group(&group_name);
+                let group = config.group(group_name);
                 let missing = missing_keys_in_group(schemas, &group);
 
                 for key in missing {

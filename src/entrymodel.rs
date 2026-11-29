@@ -606,7 +606,7 @@ impl entrymodel::EntryModel {
 
         let value: T = default_value.value_or_default();
 
-        return QVariant::from(&value);
+        QVariant::from(&value)
     }
 
     fn role_names(&self) -> QHash_i32_QByteArray {
@@ -629,7 +629,7 @@ impl entrymodel::EntryModel {
 
         let configs: Vec<_> = Upcast::<QList<QString>>::upcast(&kcfg_files)
             .iter()
-            .flat_map(|path| config::parse(&path.to_string().as_str()))
+            .flat_map(|path| config::parse(path.to_string().as_str()))
             .filter(|config| config.kcfgfile.as_ref().is_some())
             .filter(|config| {
                 config
