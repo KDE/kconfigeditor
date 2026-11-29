@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Nicolas Fella <nicolas.fella@gmx.de>
 // SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls
 
@@ -32,8 +34,8 @@ Kirigami.ScrollablePage {
             text: name
 
             onClicked: pageStack.push(Qt.resolvedUrl("EntriesPage.qml"), {
-                location: location,
-                fileName: fileName,
+                location: groupsPage.location,
+                fileName: groupsPage.fileName,
                 groupName: name
             })
         }
