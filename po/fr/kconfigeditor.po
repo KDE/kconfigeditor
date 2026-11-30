@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"PO-Revision-Date: 2026-11-29 04:31+0000\n"
+"Last-Translator: KDE Francophone <kde-francophone@kde.org>\n"
+"Language-Team: KDE Francophone <kde-francophone@kde.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: qml/AppsPage.qml:16
+#, kde-format
+msgid "Apps"
+msgstr ""
+
+#: qml/BaseDelegate.qml:56
+#, kde-format
+msgid "Revert to default"
+msgstr ""
+
+#: qml/EntriesPage.qml:18
+#, kde-format
+msgid "Entries"
+msgstr ""
+
+#: qml/FilesPage.qml:20
+#, kde-format
+msgid "Files"
+msgstr ""
+
+#: qml/GroupsPage.qml:20
+#, kde-format
+msgid "Groups"
+msgstr ""
+
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr ""
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr ""
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr ""
+
+#: src/main.rs:189
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr ""
+
+#: src/main.rs:192
+#, kde-format
+msgid "Internal, for testing."
+msgstr ""

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kconfigeditor\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 21:12+0000\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
 "PO-Revision-Date: 2026-11-28 12:15+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -18,37 +18,52 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
-#: qml/AppsPage.qml:14
+#: qml/AppsPage.qml:16
 #, kde-format
 msgid "Apps"
 msgstr "Програми"
 
-#: qml/BaseDelegate.qml:54
+#: qml/BaseDelegate.qml:56
 #, kde-format
 msgid "Revert to default"
 msgstr "Повернутися до типових"
 
-#: qml/EntriesPage.qml:16
+#: qml/EntriesPage.qml:18
 #, kde-format
 msgid "Entries"
 msgstr "Записи"
 
-#: qml/FilesPage.qml:18
+#: qml/FilesPage.qml:20
 #, kde-format
 msgid "Files"
 msgstr "Файли"
 
-#: qml/GroupsPage.qml:18
+#: qml/GroupsPage.qml:20
 #, kde-format
 msgid "Groups"
 msgstr "Групи"
 
-#: src/main.rs:174
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr ""
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr ""
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr ""
+
+#: src/main.rs:189
 #, kde-format
 msgid "Check system kcfg files for completeness."
 msgstr "Перевірити повноту загальносистемних файлів kcfg."
 
-#: src/main.rs:177
+#: src/main.rs:192
 #, kde-format
 msgid "Internal, for testing."
 msgstr "Внутрішнє, для тестування."

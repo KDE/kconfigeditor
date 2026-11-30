@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kconfigeditor\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-27 21:12+0000\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
 "PO-Revision-Date: 2026-11-28 09:51+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -16,40 +16,55 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 25.04.0\n"
 
-#: qml/AppsPage.qml:14
+#: qml/AppsPage.qml:16
 #, kde-format
 msgid "Apps"
 msgstr "Aplicacions"
 
-#: qml/BaseDelegate.qml:54
+#: qml/BaseDelegate.qml:56
 #, kde-format
 msgid "Revert to default"
 msgstr "Reverteix a la predeterminada"
 
-#: qml/EntriesPage.qml:16
+#: qml/EntriesPage.qml:18
 #, kde-format
 msgid "Entries"
 msgstr "Entrades"
 
-#: qml/FilesPage.qml:18
+#: qml/FilesPage.qml:20
 #, kde-format
 msgid "Files"
 msgstr "Fitxers"
 
-#: qml/GroupsPage.qml:18
+#: qml/GroupsPage.qml:20
 #, kde-format
 msgid "Groups"
 msgstr "Grups"
 
-#: src/main.rs:174
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr ""
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr ""
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr ""
+
+#: src/main.rs:189
 #, kde-format
 msgid "Check system kcfg files for completeness."
 msgstr "Comprova la integritat dels fitxers «kcfg» del sistema."
 
-#: src/main.rs:177
+#: src/main.rs:192
 #, kde-format
 msgid "Internal, for testing."
 msgstr "Intern, per a proves."
