@@ -3,6 +3,8 @@
 [Desktop Entry]
 Name=Config Editor
 Name[ca]=Editor de configuració
+Name[it]=Editor di configurazione
+Name[ka]=კონფიგურაციის რედაქტორი
 Name[nl]=Configuratiebewerker
 Name[pt_BR]=Editor de configuração
 Name[uk]=Редактор налаштувань
@@ -11,6 +13,8 @@ Icon=org.kde.configeditor
 Type=Application
 Comment=Edit configuration files
 Comment[ca]=Edita fitxers de configuració
+Comment[it]=Modifica i file di configurazione
+Comment[ka]=ჩაასწორეთ კონფიგურაციის ფაილები
 Comment[nl]=Configuratiebestanden bewerken
 Comment[pt_BR]=Edita arquivos de configuração
 Comment[uk]=Редагування файлів налаштувань
