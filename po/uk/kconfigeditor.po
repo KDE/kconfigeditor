@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kconfigeditor\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 14:20+0000\n"
-"PO-Revision-Date: 2026-11-28 12:15+0200\n"
+"PO-Revision-Date: 2026-11-30 09:26+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -46,17 +46,17 @@ msgstr "Групи"
 #: src/appsmodel.rs:84
 #, kde-format
 msgid "Global"
-msgstr ""
+msgstr "Загальні"
 
 #: src/main.rs:177
 #, kde-format
 msgid "Config Editor"
-msgstr ""
+msgstr "Редактор налаштувань"
 
 #: src/main.rs:179
 #, kde-format
 msgid "Graphical configuration editor"
-msgstr ""
+msgstr "Редактор налаштувань з графічним інтерфейсом"
 
 #: src/main.rs:189
 #, kde-format
