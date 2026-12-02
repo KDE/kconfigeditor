@@ -10,20 +10,26 @@
   <launchable type="desktop-id">org.kde.configeditor.desktop</launchable>
   <name>KConfigEditor</name>
   <name xml:lang="ca">KConfigEditor</name>
+  <name xml:lang="es">KConfigEditor</name>
   <name xml:lang="it">KConfigEditor</name>
+  <name xml:lang="ka">KConfigEditor</name>
   <name xml:lang="nl">KConfigEditor</name>
   <name xml:lang="pt-BR">KConfigEditor</name>
   <name xml:lang="sl">KConfigEditor</name>
   <name xml:lang="tr">KConfigEditor</name>
   <name xml:lang="uk">KConfigEditor</name>
+  <name xml:lang="zh-CN">KConfigEditor</name>
   <summary>Configuration Editor</summary>
   <summary xml:lang="ca">Editor de configuració</summary>
+  <summary xml:lang="es">Editor de configuración</summary>
   <summary xml:lang="it">Editor di configurazione</summary>
+  <summary xml:lang="ka">კონფიგურაციის რედაქტორი</summary>
   <summary xml:lang="nl">Configuratiebewerker</summary>
   <summary xml:lang="pt-BR">Editor de configuração</summary>
   <summary xml:lang="sl">Urejevalnik konfiguracije</summary>
   <summary xml:lang="tr">Yapılandırma Düzenleyicisi</summary>
   <summary xml:lang="uk">Редактор налаштувань</summary>
+  <summary xml:lang="zh-CN">配置编辑器</summary>
   <developer id="org.kde">
     <name>KDE</name>
     <url>https://kde.org</url>
@@ -31,12 +37,15 @@
   <description>
     <p>A graphical editor for configuration files</p>
     <p xml:lang="ca">Un editor gràfics per a fitxers de configuració</p>
+    <p xml:lang="es">Editor gráfico de archivos de configuración</p>
     <p xml:lang="it">Un editor grafico per i file di configurazione</p>
+    <p xml:lang="ka">გრაფიკული რედაქტორი კონფიგურაციის ფაილებისთვის</p>
     <p xml:lang="nl">Een grafische bewerker voor configuratiebestanden</p>
     <p xml:lang="pt-BR">Um editor gráfico para arquivos de configuração</p>
     <p xml:lang="sl">Grafični urejevalnik za konfiguracijske datoteke</p>
     <p xml:lang="tr">Yapılandırma dosyaları için grafiksel bir düzenleyici</p>
     <p xml:lang="uk">Редактор файлів налаштувань з графічним інтерфейсом</p>
+    <p xml:lang="zh-CN">图形化配置文件编辑器</p>
   </description>
   <url type="homepage">https://minuet.kde.org</url>
   <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?product=kconfigeditor</url>
