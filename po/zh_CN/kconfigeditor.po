@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeorg\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"PO-Revision-Date: 2026-12-01 16:27\n"
+"Last-Translator: \n"
+"Language-Team: Chinese Simplified\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Crowdin-Project: kdeorg\n"
+"X-Crowdin-Project-ID: 269464\n"
+"X-Crowdin-Language: zh-CN\n"
+"X-Crowdin-File: /kf6-trunk/messages/kconfigeditor/kconfigeditor.pot\n"
+"X-Crowdin-File-ID: 60747\n"
+
+#: qml/AppsPage.qml:16
+#, kde-format
+msgid "Apps"
+msgstr "应用"
+
+#: qml/BaseDelegate.qml:56
+#, kde-format
+msgid "Revert to default"
+msgstr "重置为默认设置"
+
+#: qml/EntriesPage.qml:18
+#, kde-format
+msgid "Entries"
+msgstr "项目"
+
+#: qml/FilesPage.qml:20
+#, kde-format
+msgid "Files"
+msgstr "文件"
+
+#: qml/GroupsPage.qml:20
+#, kde-format
+msgid "Groups"
+msgstr "分组"
+
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr ""
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr ""
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr ""
+
+#: src/main.rs:189
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "检查 kcfg 文件的完整性。"
+
+#: src/main.rs:192
+#, kde-format
+msgid "Internal, for testing."
+msgstr "内部功能，用于测试。"
