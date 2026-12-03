@@ -1,0 +1,68 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kconfigeditor package.
+#
+# SPDX-FileCopyrightText: 2026 Kisaragi Hiu <mail@kisaragi-hiu.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"PO-Revision-Date: 2026-12-02 18:06+0900\n"
+"Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
+"Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Lokalize 27.03.70\n"
+
+#: qml/AppsPage.qml:16
+#, kde-format
+msgid "Apps"
+msgstr "應用程式"
+
+#: qml/BaseDelegate.qml:56
+#, kde-format
+msgid "Revert to default"
+msgstr "回復為預設值"
+
+#: qml/EntriesPage.qml:18
+#, kde-format
+msgid "Entries"
+msgstr "項目"
+
+#: qml/FilesPage.qml:20
+#, kde-format
+msgid "Files"
+msgstr "檔案"
+
+#: qml/GroupsPage.qml:20
+#, kde-format
+msgid "Groups"
+msgstr "群組"
+
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr "全域"
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr "組態設定檔編輯器"
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr "用來編輯組態設定檔的圖形介面"
+
+#: src/main.rs:189
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "檢查系統 kcfg 檔案以檢查是否完整。"
+
+#: src/main.rs:192
+#, kde-format
+msgid "Internal, for testing."
+msgstr "內部測試用。"
