@@ -2,12 +2,16 @@
 # SPDX-FileCopyrightText: 2026 Nicolas Fella <nicolas.fella@gmx.de>
 [Desktop Entry]
 Name=Config Editor
+Name[ar]=محرر الإعدادات
 Name[ca]=Editor de configuració
+Name[cs]=Editor nastavení
 Name[es]=Editor de configuración
+Name[he]=עורך הגדרות
 Name[it]=Editor di configurazione
 Name[ka]=კონფიგურაციის რედაქტორი
 Name[nl]=Configuratiebewerker
 Name[pt_BR]=Editor de configuração
+Name[ru]=Редактор конфигурации
 Name[sl]=Config Editor
 Name[tr]=Yapılandırma Düzenleyicisi
 Name[uk]=Редактор налаштувань
@@ -17,12 +21,16 @@ Exec=configeditor
 Icon=org.kde.configeditor
 Type=Application
 Comment=Edit configuration files
+Comment[ar]=تحرير ملفات الإعدادات
 Comment[ca]=Edita fitxers de configuració
+Comment[cs]=Upravit konfigurační soubory
 Comment[es]=Editar archivos de configuración
+Comment[he]=עריכת קובצי הגדרות
 Comment[it]=Modifica i file di configurazione
 Comment[ka]=ჩაასწორეთ კონფიგურაციის ფაილები
 Comment[nl]=Configuratiebestanden bewerken
 Comment[pt_BR]=Edita arquivos de configuração
+Comment[ru]=Правка файлов конфигурации
 Comment[sl]=Ureja konfiguracijske datoteke
 Comment[tr]=Yapılandırma dosyalarını düzenleyin
 Comment[uk]=Редагування файлів налаштувань
