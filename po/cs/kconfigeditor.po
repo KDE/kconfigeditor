@@ -1,0 +1,68 @@
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kconfigeditor package.
+# SPDX-FileCopyrightText: 2026 Libor Filípek <libor.filipek@gmail.com>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"PO-Revision-Date: 2026-12-03 02:25+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
+"Language-Team: Czech <kde-i18n-doc@kde.org>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: qml/AppsPage.qml:16
+#, kde-format
+msgid "Apps"
+msgstr "Aplikace"
+
+#: qml/BaseDelegate.qml:56
+#, kde-format
+msgid "Revert to default"
+msgstr "Obnovit výchozí nastavení"
+
+#: qml/EntriesPage.qml:18
+#, kde-format
+msgid "Entries"
+msgstr "Položky"
+
+#: qml/FilesPage.qml:20
+#, kde-format
+msgid "Files"
+msgstr "Soubory"
+
+#: qml/GroupsPage.qml:20
+#, kde-format
+msgid "Groups"
+msgstr "Skupiny"
+
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr "Globální"
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr "Editor nastavení"
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr "Grafický editor nastavení"
+
+#: src/main.rs:189
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "Zkontrolujte, zda jsou systémové soubory kcfg úplné."
+
+#: src/main.rs:192
+#, kde-format
+msgid "Internal, for testing."
+msgstr "Interní, pro testování"
