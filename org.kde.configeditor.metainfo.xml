@@ -13,6 +13,7 @@
   <name xml:lang="ca">KConfigEditor</name>
   <name xml:lang="cs">KConfigEditor</name>
   <name xml:lang="es">KConfigEditor</name>
+  <name xml:lang="fi">KConfigEditor</name>
   <name xml:lang="he">KConfigEditor</name>
   <name xml:lang="it">KConfigEditor</name>
   <name xml:lang="ka">KConfigEditor</name>
@@ -22,6 +23,7 @@
   <name xml:lang="sl">KConfigEditor</name>
   <name xml:lang="tr">KConfigEditor</name>
   <name xml:lang="uk">KConfigEditor</name>
+  <name xml:lang="uz">KConfigEditor</name>
   <name xml:lang="zh-CN">KConfigEditor</name>
   <name xml:lang="zh-TW">KConfigEditor</name>
   <summary>Configuration Editor</summary>
@@ -29,6 +31,7 @@
   <summary xml:lang="ca">Editor de configuració</summary>
   <summary xml:lang="cs"> Editor nastavení</summary>
   <summary xml:lang="es">Editor de configuración</summary>
+  <summary xml:lang="fi">Asetusmuokkain</summary>
   <summary xml:lang="he">עורך הגדרות</summary>
   <summary xml:lang="it">Editor di configurazione</summary>
   <summary xml:lang="ka">კონფიგურაციის რედაქტორი</summary>
@@ -38,6 +41,7 @@
   <summary xml:lang="sl">Urejevalnik konfiguracije</summary>
   <summary xml:lang="tr">Yapılandırma Düzenleyicisi</summary>
   <summary xml:lang="uk">Редактор налаштувань</summary>
+  <summary xml:lang="uz">Moslama muharriri</summary>
   <summary xml:lang="zh-CN">配置编辑器</summary>
   <summary xml:lang="zh-TW">組態設定檔編輯器</summary>
   <developer id="org.kde">
@@ -50,6 +54,7 @@
     <p xml:lang="ca">Un editor gràfics per a fitxers de configuració</p>
     <p xml:lang="cs">Grafický editor pro konfigurační soubory</p>
     <p xml:lang="es">Editor gráfico de archivos de configuración</p>
+    <p xml:lang="fi">Asetustiedostojen graafinen muokkain</p>
     <p xml:lang="he">עורך חזותי לקובצי הגדרות</p>
     <p xml:lang="it">Un editor grafico per i file di configurazione</p>
     <p xml:lang="ka">გრაფიკული რედაქტორი კონფიგურაციის ფაილებისთვის</p>
@@ -59,6 +64,7 @@
     <p xml:lang="sl">Grafični urejevalnik za konfiguracijske datoteke</p>
     <p xml:lang="tr">Yapılandırma dosyaları için grafiksel bir düzenleyici</p>
     <p xml:lang="uk">Редактор файлів налаштувань з графічним інтерфейсом</p>
+    <p xml:lang="uz">Moslama fayllari uçun grafik muharrir</p>
     <p xml:lang="zh-CN">图形化配置文件编辑器</p>
     <p xml:lang="zh-TW">用來編輯組態設定檔的圖形介面</p>
   </description>
