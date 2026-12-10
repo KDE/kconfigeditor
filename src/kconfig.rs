@@ -68,7 +68,7 @@ mod ffi {
 
         fn deleteGroup(self: Pin<&mut KConfig>, group: &QString, flags: WriteConfigFlags);
 
-        fn sync(self: Pin<&mut KConfig>) -> bool;
+        // fn sync(self: Pin<&mut KConfig>) -> bool;
 
         fn markAsClean(self: Pin<&mut KConfig>);
 
@@ -82,7 +82,7 @@ mod ffi {
 
         fn isConfigWritable(self: Pin<&mut KConfig>, warnUser: bool) -> bool;
 
-        fn copyFrom(self: &KConfig, config: &KConfig);
+        // fn copyFrom(self: &KConfig, config: &KConfig);
 
         fn checkUpdate(self: Pin<&mut KConfig>, id: &QString, updateFile: &QString);
 
