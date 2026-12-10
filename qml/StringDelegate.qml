@@ -18,5 +18,7 @@ BaseDelegate {
         id: stringTextField
 
         text: stringDelegate.value
+
+        onTextEdited: stringDelegate.value = text
     }
 }

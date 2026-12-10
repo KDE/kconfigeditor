@@ -31,6 +31,8 @@ Kirigami.ScrollablePage {
             groupName: root.groupName
         }
 
+        delegateModelAccess: DelegateModel.ReadWrite
+
         delegate: DelegateChooser {
             id: chooser
             role: "type"

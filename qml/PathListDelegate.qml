@@ -18,5 +18,7 @@ BaseDelegate {
         id: pathListText
 
         text: pathListDelegate.value.join(";")
+
+        onTextEdited: pathListDelegate.value = text.split(";")
     }
 }

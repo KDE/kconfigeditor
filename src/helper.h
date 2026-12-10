@@ -33,4 +33,10 @@ QString readPathEntry(const QString &file, const QString &group, const QString &
 
 QVariant readIntListEntryAsVariant(const QString &file, const QString &group, const QString &key, const QString &defaultValueString);
 
+void writeEntry(const QString &file, const QString &group, const QString &key, const QVariant &value);
+
+void writePathEntry(const QString &file, const QString &group, const QString &key, const QString &value);
+
+void writePathListEntry(const QString &file, const QString &group, const QString &key, const QStringList &value);
+
 void doSelfTest();

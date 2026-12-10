@@ -21,5 +21,7 @@ BaseDelegate {
         currentValue: enumDelegate.value
 
         model: enumDelegate.choices
+
+        onActivated: enumDelegate.value  = currentValue
     }
 }

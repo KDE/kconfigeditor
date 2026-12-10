@@ -25,6 +25,8 @@ BaseDelegate {
             id: colorTextField
 
             text: colorDelegate.value
+
+            onTextEdited: colorDelegate.value = text
         }
     }
 }

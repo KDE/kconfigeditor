@@ -21,5 +21,7 @@ BaseDelegate {
 
         horizontalPadding: 0
         checked: boolDelegate.value
+
+        onToggled: boolDelegate.value = checked
     }
 }

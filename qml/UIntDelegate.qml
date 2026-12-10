@@ -23,5 +23,7 @@ BaseDelegate {
         from: uintDelegate.min
         to: uintDelegate.max
         value: uintDelegate.value
+
+        onValueModified: uintDelegate.value = value
     }
 }

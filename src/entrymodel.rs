@@ -189,6 +189,16 @@ mod entrymodel {
             key: &QString,
             defaultValue: QStringList,
         ) -> QStringList;
+
+        #[rust_name = "write_entry"]
+        fn writeEntry(file: &QString, group: &QString, key: &QString, value: &QVariant);
+
+        #[rust_name = "write_path_entry"]
+        fn writePathEntry(file: &QString, group: &QString, key: &QString, value: &QString);
+
+        #[rust_name = "write_path_list_entry"]
+        fn writePathListEntry(file: &QString, group: &QString, key: &QString, value: &QStringList);
+
     }
 
     #[qenum(EntryModel)]
@@ -247,6 +257,10 @@ mod entrymodel {
 
         #[cxx_override]
         fn data(&self, index: &QModelIndex, role: i32) -> QVariant;
+
+        #[cxx_override]
+        #[rust_name = "set_data"]
+        fn setData(self: Pin<&mut Self>, index: &QModelIndex, value: &QVariant, role: i32) -> bool;
 
         #[cxx_override]
         #[rust_name = "role_names"]
@@ -603,6 +617,44 @@ impl entrymodel::EntryModel {
             }
         }
         QVariant::default()
+    }
+
+    fn set_data(self: Pin<&mut Self>, index: &QModelIndex, value: &QVariant, role: i32) -> bool {
+        let role = EntryRoles { repr: role };
+
+        if role == EntryRoles::Value {
+            if let Some(entry) = self.entries.get(index.row() as usize) {
+                let key = entry
+                    .key
+                    .clone()
+                    .unwrap_or(entry.name.clone().unwrap_or_default());
+
+                if entry.the_type == Type::Path {
+                    write_path_entry(
+                        &self.file_name,
+                        &self.group_name,
+                        &QString::from(key),
+                        &value.value_or_default(),
+                    );
+                } else if entry.the_type == Type::PathList {
+                    write_path_list_entry(
+                        &self.file_name,
+                        &self.group_name,
+                        &QString::from(key),
+                        &value.value_or_default(),
+                    );
+                } else {
+                    write_entry(
+                        &self.file_name,
+                        &self.group_name,
+                        &QString::from(key),
+                        value,
+                    );
+                }
+            }
+        }
+
+        false
     }
 
     fn default_value<T>(entry: &Entry) -> QVariant

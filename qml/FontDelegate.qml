@@ -20,5 +20,7 @@ BaseDelegate {
         id: fontTextField
 
         text: fontDelegate.value
+
+        onTextEdited: fontDelegate.value = text
     }
 }
