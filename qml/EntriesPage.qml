@@ -102,7 +102,7 @@ Kirigami.ScrollablePage {
             DelegateChoice {
                 roleValue: EntryModel.PathList
 
-                TodoDelegate {}
+                PathListDelegate {}
             }
 
             DelegateChoice {

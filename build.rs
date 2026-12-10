@@ -32,6 +32,7 @@ fn main() {
             .qml_file("qml/EnumDelegate.qml")
             .qml_file("qml/TodoDelegate.qml")
             .qml_file("qml/PathDelegate.qml")
+            .qml_file("qml/PathListDelegate.qml")
             .depend("QtCore"),
     )
     .files([

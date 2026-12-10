@@ -415,7 +415,12 @@ impl entrymodel::EntryModel {
                             &QString::from(key),
                             &default_value.value_or_default(),
                         )),
-                        Type::PathList => QVariant::default(),
+                        Type::PathList => QVariant::from(&read_entry_string_list(
+                            &self.file_name,
+                            &self.group_name,
+                            &QString::from(key),
+                            default_value.value_or_default(),
+                        )),
                         Type::Path => QVariant::from(&read_entry_path(
                             &self.file_name,
                             &self.group_name,
