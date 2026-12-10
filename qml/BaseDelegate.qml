@@ -20,12 +20,12 @@ ItemDelegate {
 
     required property Item innerItem
 
-    signal revertToDefault()
+    signal revertToDefault
 
     width: ListView.view.width
 
     onInnerItemChanged: {
-        innerItem.parent = inner
+        innerItem.parent = inner;
     }
 
     contentItem: RowLayout {
