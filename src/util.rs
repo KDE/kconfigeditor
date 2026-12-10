@@ -8,6 +8,7 @@ use cxx_qt::casting::Upcast;
 use cxx_qt_lib::{QList, QQmlApplicationEngine, QString, QStringList};
 
 use std::fs;
+use std::path::Path;
 
 use crate::{
     kconfig::OpenFlags,
@@ -40,11 +41,17 @@ mod ffi {
 
 fn kcfg_dirs(location: &QString) -> QStringList {
     if location.is_empty() {
-        QStandardPaths::locate_all(
+        let mut paths = QStandardPaths::locate_all(
             QStandardPathsStandardLocation::GenericDataLocation,
             &QString::from("config.kcfg"),
             QStandardPathsLocateOption::LocateDirectory.into(),
-        )
+        );
+
+        if Path::new("/.flatpak-info").exists() {
+            paths.append(QString::from("/run/host/usr/share/config.kcfg"));
+        }
+
+        paths
     } else {
         let mut path = PathBuf::new();
         path.push(location.to_string());
