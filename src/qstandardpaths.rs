@@ -55,36 +55,44 @@ mod ffi {
 
         type QStandardPathsLocateOptions = super::QStandardPathsLocateOptions;
 
-        #[rust_name = "qsp_set_test_mode_enabled"]
-        fn qsp_setTestModeEnabled(testMode: bool);
+        #[Self = "QStandardPaths"]
+        #[rust_name = "set_test_mode_enabled"]
+        fn setTestModeEnabled(testMode: bool);
 
-        #[rust_name = "qsp_is_test_mode_enabled"]
-        fn qsp_isTestModeEnabled() -> bool;
+        #[Self = "QStandardPaths"]
+        #[rust_name = "is_test_mode_enabled"]
+        fn isTestModeEnabled() -> bool;
 
-        #[rust_name = "qsp_writable_location"]
-        fn qsp_writableLocation(location_type: QStandardPathsStandardLocation) -> QString;
+        #[Self = "QStandardPaths"]
+        #[rust_name = "writable_location"]
+        fn writableLocation(location_type: QStandardPathsStandardLocation) -> QString;
 
-        #[rust_name = "qsp_standard_locations"]
-        fn qsp_standardLocations(location_type: QStandardPathsStandardLocation) -> QStringList;
+        #[Self = "QStandardPaths"]
+        #[rust_name = "standard_locations"]
+        fn standardLocations(location_type: QStandardPathsStandardLocation) -> QStringList;
 
-        pub fn qsp_locate(
+        #[Self = "QStandardPaths"]
+        pub fn locate(
             location_type: QStandardPathsStandardLocation,
             file_name: &QString,
             options: QStandardPathsLocateOptions,
         ) -> QString;
 
-        #[rust_name = "qsp_locate_all"]
-        pub fn qsp_locateAll(
+        #[Self = "QStandardPaths"]
+        #[rust_name = "locate_all"]
+        pub fn locateAll(
             location_type: QStandardPathsStandardLocation,
             file_name: &QString,
             options: QStandardPathsLocateOptions,
         ) -> QStringList;
 
-        #[rust_name = "qsp_display_name"]
-        pub fn qsp_displayName(location_type: QStandardPathsStandardLocation) -> QString;
+        #[Self = "QStandardPaths"]
+        #[rust_name = "display_name"]
+        pub fn displayName(location_type: QStandardPathsStandardLocation) -> QString;
 
-        #[rust_name = "qsp_find_executable"]
-        pub fn qsp_findExecutable(executable_name: &QString, paths: &QStringList) -> QString;
+        #[Self = "QStandardPaths"]
+        #[rust_name = "find_executable"]
+        pub fn findExecutable(executable_name: &QString, paths: &QStringList) -> QString;
     }
 }
 
@@ -92,47 +100,7 @@ pub use ffi::QStandardPaths;
 pub use ffi::QStandardPathsLocateOption;
 pub use ffi::QStandardPathsStandardLocation;
 
-impl QStandardPaths {
-    pub fn set_test_mode_enabled(test_mode: bool) {
-        ffi::qsp_set_test_mode_enabled(test_mode);
-    }
-
-    pub fn is_test_mode_enabled() -> bool {
-        ffi::qsp_is_test_mode_enabled()
-    }
-
-    pub fn writable_location(location_type: QStandardPathsStandardLocation) -> QString {
-        ffi::qsp_writable_location(location_type)
-    }
-
-    pub fn standard_locations(location_type: QStandardPathsStandardLocation) -> QStringList {
-        ffi::qsp_standard_locations(location_type)
-    }
-
-    pub fn locate(
-        location_type: QStandardPathsStandardLocation,
-        file_name: &QString,
-        options: QStandardPathsLocateOptions,
-    ) -> QString {
-        ffi::qsp_locate(location_type, file_name, options)
-    }
-
-    pub fn locate_all(
-        location_type: QStandardPathsStandardLocation,
-        file_name: &QString,
-        options: QStandardPathsLocateOptions,
-    ) -> QStringList {
-        ffi::qsp_locate_all(location_type, file_name, options)
-    }
-
-    pub fn display_name(location_type: QStandardPathsStandardLocation) -> QString {
-        ffi::qsp_display_name(location_type)
-    }
-
-    pub fn find_executable(executable_name: &QString, paths: &QStringList) -> QString {
-        ffi::qsp_find_executable(executable_name, paths)
-    }
-}
+impl QStandardPaths {}
 
 pub type QStandardPathsLocateOptions = QFlags<QStandardPathsLocateOption>;
 
