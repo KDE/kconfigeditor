@@ -101,7 +101,7 @@
                 "-Dsystem_fusermount=fusermount3"
             ],
             "modules": [
-                ".flatpak/pyparsing.yaml"
+                "flatpak/pyparsing.yaml"
             ],
             "sources": [
                 {
@@ -111,7 +111,7 @@
                 },
                 {
                     "type": "patch",
-                    "path": ".flatpak/0001-Patch-out-running-brwap-during-the-build.patch"
+                    "path": "flatpak/0001-Patch-out-running-brwap-during-the-build.patch"
                 }
             ]
         },
@@ -127,7 +127,7 @@
                 }
             },
             "sources": [
-                ".flatpak/generated-sources.json",
+                "flatpak/generated-sources.json",
                 {
                     "type": "dir",
                     "path": "."
