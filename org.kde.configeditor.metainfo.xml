@@ -17,6 +17,7 @@
   <name xml:lang="he">KConfigEditor</name>
   <name xml:lang="it">KConfigEditor</name>
   <name xml:lang="ka">KConfigEditor</name>
+  <name xml:lang="lv">KConfigEditor</name>
   <name xml:lang="nl">KConfigEditor</name>
   <name xml:lang="pt-BR">KConfigEditor</name>
   <name xml:lang="ru">KConfigEditor</name>
@@ -35,6 +36,7 @@
   <summary xml:lang="he">עורך הגדרות</summary>
   <summary xml:lang="it">Editor di configurazione</summary>
   <summary xml:lang="ka">კონფიგურაციის რედაქტორი</summary>
+  <summary xml:lang="lv">Konfigurācijas redaktors</summary>
   <summary xml:lang="nl">Configuratiebewerker</summary>
   <summary xml:lang="pt-BR">Editor de configuração</summary>
   <summary xml:lang="ru">Редактор конфигурации</summary>
@@ -58,6 +60,7 @@
     <p xml:lang="he">עורך חזותי לקובצי הגדרות</p>
     <p xml:lang="it">Un editor grafico per i file di configurazione</p>
     <p xml:lang="ka">გრაფიკული რედაქტორი კონფიგურაციის ფაილებისთვის</p>
+    <p xml:lang="lv">Grafisks konfigurācijas datņu redaktors</p>
     <p xml:lang="nl">Een grafische bewerker voor configuratiebestanden</p>
     <p xml:lang="pt-BR">Um editor gráfico para arquivos de configuração</p>
     <p xml:lang="ru">Графический редактор файлов конфигурации</p>
