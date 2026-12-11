@@ -11,6 +11,7 @@ include(KDEInstallDirs)
 include(KDEClangFormat)
 include(KDEGitCommitHooks)
 include(ECMFindQmlModule)
+include(ECMUninstallTarget)
 
 find_package(Corrosion REQUIRED)
 
