@@ -128,25 +128,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "configeditor"
-version = "0.1.0"
-dependencies = [
- "bitflags",
- "cmake-package",
- "cxx",
- "cxx-kde-frameworks",
- "cxx-qt",
- "cxx-qt-build",
- "cxx-qt-lib",
- "cxx-qt-lib-extras",
- "gio 0.22.11",
- "libflatpak",
- "serde",
- "serde-xml-rs",
- "serde_derive",
-]
-
-[[package]]
 name = "convert_case"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -660,6 +641,25 @@ checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
 dependencies = [
  "getrandom",
  "libc",
+]
+
+[[package]]
+name = "kconfigeditor"
+version = "0.1.0"
+dependencies = [
+ "bitflags",
+ "cmake-package",
+ "cxx",
+ "cxx-kde-frameworks",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "cxx-qt-lib-extras",
+ "gio 0.22.11",
+ "libflatpak",
+ "serde",
+ "serde-xml-rs",
+ "serde_derive",
 ]
 
 [[package]]

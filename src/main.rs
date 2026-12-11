@@ -173,7 +173,7 @@ fn main() {
     KLocalizedString::set_application_domain(&QByteArray::from("kconfigeditor"));
 
     let mut about = KAboutData::from(
-        QString::from("configeditor"),
+        QString::from("kconfigeditor"),
         i18n("Config Editor"),
         QString::from("0.1"),
         i18n("Graphical configuration editor"),

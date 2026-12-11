@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Nicolas Fella <nicolas.fella@gmx.de>
 
 cmake_minimum_required(VERSION 3.29)
-project(configeditor VERSION 0.1)
+project(kconfigeditor VERSION 0.1)
 
 find_package(ECM 6.24.0 REQUIRED)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
@@ -28,13 +28,13 @@ endif()
 
 corrosion_import_crate(MANIFEST_PATH Cargo.toml)
 
-corrosion_install(TARGETS configeditor ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+corrosion_install(TARGETS kconfigeditor ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
 ki18n_install(po)
 
-install(FILES org.kde.configeditor.desktop DESTINATION ${KDE_INSTALL_APPDIR})
-install(FILES org.kde.configeditor.svg DESTINATION ${KDE_INSTALL_FULL_ICONDIR}/hicolor/scalable/apps)
-install(FILES org.kde.configeditor.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+install(FILES org.kde.kconfigeditor.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES org.kde.kconfigeditor.svg DESTINATION ${KDE_INSTALL_FULL_ICONDIR}/hicolor/scalable/apps)
+install(FILES org.kde.kconfigeditor.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 
 file(GLOB_RECURSE ALL_CLANG_FORMAT_SOURCE_FILES *.cpp *.h)
 kde_clang_format(${ALL_CLANG_FORMAT_SOURCE_FILES})
@@ -56,4 +56,4 @@ endfunction()
 
 appstreamtest()
 
-add_test(NAME kconfigeditor-self-test COMMAND configeditor --self-test)
+add_test(NAME kconfigeditor-self-test COMMAND kconfigeditor --self-test)

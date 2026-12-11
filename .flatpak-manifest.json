@@ -1,5 +1,5 @@
 {
-    "id": "org.kde.configeditor",
+    "id": "org.kde.kconfigeditor",
     "branch": "master",
     "runtime": "org.kde.Platform",
     "runtime-version": "6.11",
@@ -14,7 +14,7 @@
             "RUSTFLAGS": "--remap-path-prefix =../"
         }
     },
-    "command": "configeditor",
+    "command": "kconfigeditor",
     "tags": [
         "nightly"
     ],
