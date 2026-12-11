@@ -1,0 +1,69 @@
+# Latvian translation for kconfigeditor.
+# This file is distributed under the same license as the kconfigeditor package.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"PO-Revision-Date: 2026-12-09 11:27+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
+"Language: lv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
+"X-Generator: Poedit 3.10\n"
+
+#: qml/AppsPage.qml:16
+#, kde-format
+msgid "Apps"
+msgstr "Lietotnes"
+
+#: qml/BaseDelegate.qml:56
+#, kde-format
+msgid "Revert to default"
+msgstr "Atjaunot noklusējumu"
+
+#: qml/EntriesPage.qml:18
+#, kde-format
+msgid "Entries"
+msgstr "Ieraksti"
+
+#: qml/FilesPage.qml:20
+#, kde-format
+msgid "Files"
+msgstr "Datnes"
+
+#: qml/GroupsPage.qml:20
+#, kde-format
+msgid "Groups"
+msgstr "Grupas"
+
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr "Globāli"
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr "Konfigurācijas redaktors"
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr "Grafisks konfigurācijas redaktors"
+
+#: src/main.rs:189
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "Pārbaudīt, vai sistēmas kcfg datnes ir pilnīgas."
+
+#: src/main.rs:192
+#, kde-format
+msgid "Internal, for testing."
+msgstr "Iekšēji, testēšanai."
