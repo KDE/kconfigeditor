@@ -1,0 +1,68 @@
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: kconfigeditor\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"PO-Revision-Date: 2026-12-12 09:30+0100\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
+"Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Accelerator-Marker: &\n"
+"X-Text-Markup: kde4\n"
+"X-Environment: kde\n"
+
+#: qml/AppsPage.qml:16
+#, kde-format
+msgid "Apps"
+msgstr "Програми"
+
+#: qml/BaseDelegate.qml:56
+#, kde-format
+msgid "Revert to default"
+msgstr "Врати на подразумевано"
+
+#: qml/EntriesPage.qml:18
+#, kde-format
+msgid "Entries"
+msgstr "Уноси"
+
+#: qml/FilesPage.qml:20
+#, kde-format
+msgid "Files"
+msgstr "Фајлови"
+
+#: qml/GroupsPage.qml:20
+#, kde-format
+msgid "Groups"
+msgstr "Групе"
+
+#: src/appsmodel.rs:84
+#, kde-format
+msgid "Global"
+msgstr "Глобално"
+
+#: src/main.rs:177
+#, kde-format
+msgid "Config Editor"
+msgstr "Уређивач поставе"
+
+#: src/main.rs:179
+#, kde-format
+msgid "Graphical configuration editor"
+msgstr "Графички уређивач поставе"
+
+#: src/main.rs:189
+#, kde-format
+msgid "Check system kcfg files for completeness."
+msgstr "Проверава потпуност системских kcfg фајлова."
+
+#: src/main.rs:192
+#, kde-format
+msgid "Internal, for testing."
+msgstr "Интерно, за испробавање."

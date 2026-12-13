@@ -45,17 +45,17 @@ msgstr "分组"
 #: src/appsmodel.rs:84
 #, kde-format
 msgid "Global"
-msgstr ""
+msgstr "全局"
 
 #: src/main.rs:177
 #, kde-format
 msgid "Config Editor"
-msgstr ""
+msgstr "配置编辑器"
 
 #: src/main.rs:179
 #, kde-format
 msgid "Graphical configuration editor"
-msgstr ""
+msgstr "图形化配置编辑器"
 
 #: src/main.rs:189
 #, kde-format
