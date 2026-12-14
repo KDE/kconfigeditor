@@ -2,66 +2,68 @@
 # German translation for kconfigeditor.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the kconfigeditor package.
+# SPDX-FileCopyrightText: 2026 Ewald Müller <EMuede@netscape.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: kconfigeditor\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-29 14:20+0000\n"
-"PO-Revision-Date: 2026-11-29 01:02+0100\n"
-"Last-Translator: Automatically generated\n"
+"PO-Revision-Date: 2026-12-09 10:43+0100\n"
+"Last-Translator: Ewald Müller <EMuede@netscape.net>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: qml/AppsPage.qml:16
 #, kde-format
 msgid "Apps"
-msgstr ""
+msgstr "Anwendungen"
 
 #: qml/BaseDelegate.qml:56
 #, kde-format
 msgid "Revert to default"
-msgstr ""
+msgstr "Auf Voreinstellung zurücksetzen"
 
 #: qml/EntriesPage.qml:18
 #, kde-format
 msgid "Entries"
-msgstr ""
+msgstr "Einträge"
 
 #: qml/FilesPage.qml:20
 #, kde-format
 msgid "Files"
-msgstr ""
+msgstr "Dateien"
 
 #: qml/GroupsPage.qml:20
 #, kde-format
 msgid "Groups"
-msgstr ""
+msgstr "Gruppen"
 
 #: src/appsmodel.rs:84
 #, kde-format
 msgid "Global"
-msgstr ""
+msgstr "Global"
 
 #: src/main.rs:177
 #, kde-format
 msgid "Config Editor"
-msgstr ""
+msgstr "Einrichtungs-Editor"
 
 #: src/main.rs:179
 #, kde-format
 msgid "Graphical configuration editor"
-msgstr ""
+msgstr "Grafischer Einrichtungs-Editor"
 
 #: src/main.rs:189
 #, kde-format
 msgid "Check system kcfg files for completeness."
-msgstr ""
+msgstr "Kcfg-Systemdateien auf Vollständigkeit prüfen."
 
 #: src/main.rs:192
 #, kde-format
 msgid "Internal, for testing."
-msgstr ""
+msgstr "Intern, zu Testzwecken."
