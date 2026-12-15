@@ -8,7 +8,6 @@ mod filesmodel;
 mod groupsmodel;
 mod kconfig;
 mod kconfiggroup;
-mod qstandardpaths;
 mod util;
 
 use std::fs;

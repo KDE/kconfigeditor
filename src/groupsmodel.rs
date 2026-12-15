@@ -3,6 +3,9 @@
 
 use cxx_qt::casting::Upcast;
 use cxx_qt_lib::{QList, QString, QStringList};
+use cxx_qt_lib_extras::{
+    QStandardPaths, QStandardPathsLocateOption, QStandardPathsStandardLocation,
+};
 use groupsmodel::GroupsRoles;
 use std::path::PathBuf;
 use std::pin::Pin;
@@ -12,9 +15,6 @@ use std::fs;
 
 use crate::config;
 use crate::config::{Group, Kcfg};
-use crate::qstandardpaths::{
-    QStandardPaths, QStandardPathsLocateOption, QStandardPathsStandardLocation,
-};
 use crate::util;
 
 #[cxx_qt::bridge]

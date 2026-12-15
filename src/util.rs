@@ -6,13 +6,13 @@ use std::path::PathBuf;
 use crate::KConfig;
 use cxx_qt::casting::Upcast;
 use cxx_qt_lib::{QList, QQmlApplicationEngine, QString, QStringList};
+use cxx_qt_lib_extras::{QStandardPaths, QStandardPathsLocateOption, QStandardPathsStandardLocation};
 
 use std::fs;
 use std::path::Path;
 
 use crate::{
     kconfig::OpenFlags,
-    qstandardpaths::{QStandardPaths, QStandardPathsLocateOption, QStandardPathsStandardLocation},
 };
 
 #[cxx_qt::bridge()]
