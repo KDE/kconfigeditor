@@ -398,13 +398,12 @@ impl entrymodel::EntryModel {
                             &QString::from(key),
                             default_value.value_or_default(),
                         )),
-                        Type::Font => QVariant::default(),
-                        // Type::Font => QVariant::from(&read_entry_font(
-                        //     &self.file_name,
-                        //     &self.group_name,
-                        //     &QString::from(key),
-                        //     default_value.value_or_default(),
-                        // )),
+                        Type::Font => QVariant::from(&read_entry_font(
+                            &self.file_name,
+                            &self.group_name,
+                            &QString::from(key),
+                            default_value.value_or_default(),
+                        )),
                         Type::IntList => read_entry_int_list_as_variant(
                             &self.file_name,
                             &self.group_name,
