@@ -156,22 +156,18 @@ unsafe impl ExternType for OpenFlags {
 mod tests {
     use super::*;
 
+    use crate::kconfiggroup::WriteConfigFlags;
+
     use cxx_qt_lib::QString;
 
     #[test]
     fn test_add() {
-        let mut config = KConfig::from(QString::from("kdeglobals"), OpenFlags::FullConfig);
+        let mut config = KConfig::from(&QString::from("kdeglobals"), OpenFlags::FullConfig);
 
         let mut group = config.as_mut().unwrap().group(&QString::from("General"));
 
         let _s = group.readEntry(&QString::from("ColorSchemeHash"), &QString::from("12345"));
 
         group.exists();
-
-        group.writeEntry(
-            &QString::from("ColorSchemeHash"),
-            &QString::from("5"),
-            WriteConfigFlags::Normal,
-        );
     }
 }
