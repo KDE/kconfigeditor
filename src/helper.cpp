@@ -20,8 +20,13 @@ QString readPathEntry(const QString &file, const QString &group, const QString &
 // return it as a QVariant holding a QList<int>
 QVariant readIntListEntryAsVariant(const QString &file, const QString &group, const QString &key, const QString &defaultValueString)
 {
+    QList<int> defaultValue;
+
+    for (const auto s : qTokenize(defaultValueString, u',')) {
+        defaultValue << s.toInt();
+    }
+
     KConfig c(file);
-    QList<int> defaultValue = QVariant(defaultValueString).value<QList<int>>();
     return QVariant::fromValue<QList<int>>(c.group(group).readEntry(key, defaultValue));
 }
 
