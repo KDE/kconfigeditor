@@ -27,6 +27,7 @@ fn main() {
             .qml_file("qml/ColorDelegate.qml")
             .qml_file("qml/FontDelegate.qml")
             .qml_file("qml/StringListDelegate.qml")
+            .qml_file("qml/IntListDelegate.qml")
             .qml_file("qml/IntDelegate.qml")
             .qml_file("qml/UIntDelegate.qml")
             .qml_file("qml/EnumDelegate.qml")
