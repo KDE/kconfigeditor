@@ -15,7 +15,7 @@ use std::fs;
 use crate::config;
 use crate::config::{Entry, Group, Kcfg, Label, Type};
 use crate::util;
-use crate::{KConfig, OpenFlags};
+use crate::{KConfig, KConfigGroup, OpenFlags};
 
 #[cxx_qt::bridge]
 mod entrymodel {
@@ -401,176 +401,12 @@ impl entrymodel::EntryModel {
                     };
                 }
                 EntryRoles::Value => {
-                    let key = entry
-                        .key
-                        .clone()
-                        .unwrap_or(entry.name.clone().unwrap_or_default());
-
-                    let default_value = match &entry.default {
-                        None => QVariant::default(),
-                        Some(defs) => {
-                            if defs[0].code.unwrap_or_default() {
-                                QVariant::default()
-                            } else {
-                                QVariant::from(&QString::from(
-                                    &defs[0].value.clone().unwrap_or_default(),
-                                ))
-                            }
-                        }
-                    };
-
                     let mut config = KConfig::from(&self.file_name, OpenFlags::FullConfig);
                     config.as_mut().unwrap().set_read_defaults(true);
 
                     let group = config.group(&self.group_name);
 
-                    return match entry.the_type {
-                        Type::Int => QVariant::from(
-                            &group
-                                .read_entry_int(&QString::from(key), &builtin_default_int(&entry)),
-                        ),
-                        Type::UInt => {
-                            QVariant::from(&group.read_entry_uint(
-                                &QString::from(key),
-                                &builtin_default_uint(&entry),
-                            ))
-                        }
-
-                        Type::String => QVariant::from(&group.read_entry_string(
-                            &QString::from(key),
-                            &builtin_default_string(&entry),
-                        )),
-                        Type::Bool => QVariant::from(&read_entry_bool(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            builtin_default_bool(&entry),
-                        )),
-                        Type::Font => QVariant::from(
-                            &read_entry_font(
-                                &self.file_name,
-                                &self.group_name,
-                                &QString::from(key),
-                                default_value.value_or_default(),
-                            )
-                            .to_qstring(),
-                        ),
-                        Type::IntList => read_entry_int_list_as_variant(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            &default_value.value_or_default(),
-                        ),
-                        Type::StringList => QVariant::from(&read_entry_string_list(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::DateTime => QVariant::from(&read_entry_datetime(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Enum => QVariant::from(&read_entry_string(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            &default_value.value_or_default(),
-                        )),
-                        Type::PathList => QVariant::from(&read_entry_string_list(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Path => QVariant::from(&read_entry_path(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            &default_value.value_or_default(),
-                        )),
-                        Type::Double => QVariant::from(&read_entry_double(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Color => QVariant::from(&read_entry_color(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Rect => QVariant::from(&read_entry_rect(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::LongLong => QVariant::from(&read_entry_longlong(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Size => QVariant::from(&read_entry_size(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Point => QVariant::from(&read_entry_point(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Url => QVariant::from(&read_entry_url(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Password => QVariant::from(&read_entry_string(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            &default_value.value_or_default(),
-                        )),
-                        Type::ULongLong => QVariant::from(&read_entry_ulonglong(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::RectF => QVariant::from(&read_entry_rectf(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::SizeF => QVariant::from(&read_entry_sizef(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::PointF => QVariant::from(&read_entry_pointf(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::Time => QVariant::from(&read_entry_time(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
-                        Type::UrlList => QVariant::default(),
-                    };
+                    return Self::read_value(&group, &entry);
                 }
                 EntryRoles::Label => {
                     return QVariant::from(&QString::from(
@@ -593,57 +429,12 @@ impl entrymodel::EntryModel {
                     return QVariant::from(&names);
                 }
                 EntryRoles::DefaultValue => {
-                    let key = entry
-                        .key
-                        .clone()
-                        .unwrap_or(entry.name.clone().unwrap_or_default());
-
                     let mut config = KConfig::from(&self.file_name, OpenFlags::FullConfig);
                     config.as_mut().unwrap().set_read_defaults(true);
 
                     let group = config.group(&self.group_name);
 
-                    return match entry.the_type {
-                        Type::Int => QVariant::from(
-                            &group.read_entry_int(&QString::from(key), &builtin_default_int(entry)),
-                        ),
-                        Type::UInt => QVariant::from(
-                            &group
-                                .read_entry_uint(&QString::from(key), &builtin_default_uint(entry)),
-                        ),
-                        Type::String => QVariant::from(&group.read_entry_string(
-                            &QString::from(key),
-                            &builtin_default_string(entry),
-                        )),
-                        Type::Bool => QVariant::from(
-                            &group
-                                .read_entry_bool(&QString::from(key), &builtin_default_bool(entry)),
-                        ),
-                        Type::IntList => QVariant::from(&group.read_entry_int_list(
-                            &QString::from(key),
-                            &builtin_default_int_list(entry),
-                        )),
-                        Type::Font => Self::default_value::<QString>(entry),
-                        Type::StringList => Self::default_value::<QStringList>(entry),
-                        Type::DateTime => Self::default_value::<QDateTime>(entry),
-                        Type::Enum => Self::default_value::<QString>(entry),
-                        Type::PathList => Self::default_value::<QStringList>(entry),
-                        Type::Path => Self::default_value::<QString>(entry),
-                        Type::Double => Self::default_value::<f64>(entry),
-                        Type::Color => Self::default_value::<QColor>(entry),
-                        Type::Rect => Self::default_value::<QRect>(entry),
-                        Type::LongLong => Self::default_value::<i64>(entry),
-                        Type::Size => Self::default_value::<QSize>(entry),
-                        Type::Point => Self::default_value::<QPoint>(entry),
-                        Type::Url => Self::default_value::<QUrl>(entry),
-                        Type::Password => Self::default_value::<QString>(entry),
-                        Type::ULongLong => Self::default_value::<u64>(entry),
-                        Type::RectF => Self::default_value::<QRectF>(entry),
-                        Type::SizeF => Self::default_value::<QSizeF>(entry),
-                        Type::PointF => Self::default_value::<QPointF>(entry),
-                        Type::Time => Self::default_value::<QTime>(entry),
-                        Type::UrlList => QVariant::default(), //Self::default_value::<QList<QUrl>>(entry),
-                    };
+                    return Self::read_value(&group, &entry);
                 }
                 EntryRoles::Min => {
                     if entry.the_type == Type::Int {
@@ -859,6 +650,150 @@ impl entrymodel::EntryModel {
             self.as_mut()
                 .data_changed(&model_index, &model_index, &roles);
         }
+    }
+
+    fn read_value(group: &KConfigGroup, entry: &Entry) -> QVariant {
+        let key = QString::from(
+            entry
+                .key
+                .clone()
+                .unwrap_or(entry.name.clone().unwrap_or_default()),
+        );
+
+        return match entry.the_type {
+            Type::Int => QVariant::from(&group.read_entry_int(&key, &builtin_default_int(&entry))),
+            Type::UInt => {
+                QVariant::from(&group.read_entry_uint(&key, &builtin_default_uint(&entry)))
+            }
+            Type::String => {
+                QVariant::from(&group.read_entry_string(&key, &builtin_default_string(&entry)))
+            }
+            Type::Bool => {
+                QVariant::from(&group.read_entry_bool(&key, &builtin_default_bool(&entry)))
+            }
+            // Type::Font => QVariant::from(
+            //     &read_entry_font(
+            //         &self.file_name,
+            //         &self.group_name,
+            //         key,
+            //         default_value.value_or_default(),
+            //     )
+            //     .to_qstring(),
+            // ),
+            Type::IntList => {
+                QVariant::from(&group.read_entry_int_list(&key, &builtin_default_int_list(&entry)))
+            }
+            // Type::StringList => QVariant::from(&read_entry_string_list(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::DateTime => QVariant::from(&read_entry_datetime(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Enum => QVariant::from(&read_entry_string(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     &default_value.value_or_default(),
+            // )),
+            // Type::PathList => QVariant::from(&read_entry_string_list(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Path => QVariant::from(&read_entry_path(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     &default_value.value_or_default(),
+            // )),
+            // Type::Double => QVariant::from(&read_entry_double(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Color => QVariant::from(&read_entry_color(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Rect => QVariant::from(&read_entry_rect(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::LongLong => QVariant::from(&read_entry_longlong(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Size => QVariant::from(&read_entry_size(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Point => QVariant::from(&read_entry_point(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Url => QVariant::from(&read_entry_url(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Password => QVariant::from(&read_entry_string(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     &default_value.value_or_default(),
+            // )),
+            // Type::ULongLong => QVariant::from(&read_entry_ulonglong(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::RectF => QVariant::from(&read_entry_rectf(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::SizeF => QVariant::from(&read_entry_sizef(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::PointF => QVariant::from(&read_entry_pointf(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::Time => QVariant::from(&read_entry_time(
+            //     &self.file_name,
+            //     &self.group_name,
+            //     key,
+            //     default_value.value_or_default(),
+            // )),
+            // Type::UrlList => QVariant::default(),
+            _ => QVariant::default(),
+        };
     }
 }
 
