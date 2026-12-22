@@ -419,22 +419,24 @@ impl entrymodel::EntryModel {
                         }
                     };
 
+                    let mut config = KConfig::from(&self.file_name, OpenFlags::FullConfig);
+                    config.as_mut().unwrap().set_read_defaults(true);
+
+                    let group = config.group(&self.group_name);
+
                     return match entry.the_type {
-                        Type::Int => QVariant::from(&read_entry_int(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            builtin_default_int(&entry),
-                        )),
-                        Type::UInt => QVariant::from(&read_entry_uint(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            builtin_default_uint(&entry),
-                        )),
-                        Type::String => QVariant::from(&read_entry_string(
-                            &self.file_name,
-                            &self.group_name,
+                        Type::Int => QVariant::from(
+                            &group
+                                .read_entry_int(&QString::from(key), &builtin_default_int(&entry)),
+                        ),
+                        Type::UInt => {
+                            QVariant::from(&group.read_entry_uint(
+                                &QString::from(key),
+                                &builtin_default_uint(&entry),
+                            ))
+                        }
+
+                        Type::String => QVariant::from(&group.read_entry_string(
                             &QString::from(key),
                             &builtin_default_string(&entry),
                         )),
@@ -606,7 +608,8 @@ impl entrymodel::EntryModel {
                             &group.read_entry_int(&QString::from(key), &builtin_default_int(entry)),
                         ),
                         Type::UInt => QVariant::from(
-                            &group.read_entry_uint(&QString::from(key), &builtin_default_uint(entry)),
+                            &group
+                                .read_entry_uint(&QString::from(key), &builtin_default_uint(entry)),
                         ),
                         Type::String => QVariant::from(&group.read_entry_string(
                             &QString::from(key),
@@ -885,11 +888,11 @@ fn builtin_default_uint(entry: &Entry) -> u32 {
                 0
             } else {
                 defs[0]
-                .value
-                .clone()
-                .unwrap_or_default()
-                .parse::<u32>()
-                .unwrap_or_default()
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .parse::<u32>()
+                    .unwrap_or_default()
             }
         }
     }
