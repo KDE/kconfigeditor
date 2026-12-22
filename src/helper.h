@@ -42,6 +42,8 @@ void writeEntry(const QString &file, const QString &group, const QString &key, c
     c.group(group).writeEntry(key, value);
 }
 
+void revertToDefault(const QString &file, const QString &group, const QString &key);
+
 void writePathEntry(const QString &file, const QString &group, const QString &key, const QString &value);
 
 void writePathListEntry(const QString &file, const QString &group, const QString &key, const QStringList &value);

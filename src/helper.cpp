@@ -41,6 +41,12 @@ void doSelfTest()
     QTimer::singleShot(std::chrono::milliseconds(500), qApp, &QCoreApplication::quit);
 }
 
+void revertToDefault(const QString &file, const QString &group, const QString &key)
+{
+    KConfig c(file);
+    c.group(group).revertToDefault(key);
+}
+
 void writePathEntry(const QString &file, const QString &group, const QString &key, const QString &value)
 {
     KConfig c(file);

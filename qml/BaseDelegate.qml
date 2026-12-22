@@ -10,17 +10,18 @@ import QtQuick.Controls
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
 
+import org.kde.configeditor
+
 ItemDelegate {
     id: root
 
     required property string name
     required property string label
+    required property var index
 
     required property bool isDefault
 
     required property Item innerItem
-
-    signal revertToDefault
 
     width: ListView.view.width
 
@@ -55,7 +56,7 @@ ItemDelegate {
             display: Button.IconOnly
             text: KI18n.i18n("Revert to default")
             enabled: !root.isDefault
-            onClicked: root.revertToDefault()
+            onClicked: (root.ListView.view.model as EntryModel).revertToDefault(root.index)
         }
     }
 }

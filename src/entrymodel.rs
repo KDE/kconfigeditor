@@ -193,6 +193,9 @@ mod entrymodel {
         #[rust_name = "write_entry"]
         fn writeEntry(file: &QString, group: &QString, key: &QString, value: &QVariant);
 
+        #[rust_name = "revert_to_default"]
+        fn revertToDefault(file: &QString, group: &QString, key: &QString);
+
         #[rust_name = "write_path_entry"]
         fn writePathEntry(file: &QString, group: &QString, key: &QString, value: &QString);
 
@@ -283,6 +286,9 @@ mod entrymodel {
         #[rust_name = "end_reset_model"]
         fn endResetModel(self: Pin<&mut Self>);
 
+        #[inherit]
+        fn index(self: &Self, row: i32, column: i32, parent: &QModelIndex) -> QModelIndex;
+
         fn set_group_name(self: Pin<&mut Self>, group_name: QString);
 
         fn set_file_name(self: Pin<&mut Self>, file_name: QString);
@@ -300,6 +306,20 @@ mod entrymodel {
         #[qsignal]
         #[cxx_name = "locationChanged"]
         fn location_changed(self: Pin<&mut Self>);
+
+        #[inherit]
+        #[qsignal]
+        #[cxx_name = "dataChanged"]
+        fn data_changed(
+            self: Pin<&mut Self>,
+            top_left: &QModelIndex,
+            bottom_right: &QModelIndex,
+            roles: &QList_i32,
+        );
+
+        #[qinvokable]
+        #[cxx_name = "revertToDefault"]
+        fn revert_to_default(self: Pin<&mut Self>, index: i32);
     }
 }
 
@@ -771,5 +791,22 @@ impl entrymodel::EntryModel {
         self.as_mut().location_changed();
 
         self.rebuild();
+    }
+
+    pub fn revert_to_default(mut self: Pin<&mut Self>, index: i32) {
+        if let Some(entry) = self.entries.get(index as usize) {
+            let key = entry
+                .key
+                .clone()
+                .unwrap_or(entry.name.clone().unwrap_or_default());
+
+            revert_to_default(&self.file_name, &self.group_name, &QString::from(key));
+
+            let model_index = self.index(index, 0, &QModelIndex::default());
+            let mut roles = QList::<i32>::default();
+            roles.append(EntryRoles::Value.repr);
+            self.as_mut()
+                .data_changed(&model_index, &model_index, &roles);
+        }
     }
 }
