@@ -97,7 +97,12 @@ pub struct Label(String);
 
 #[derive(Debug, Deserialize, PartialEq, Clone)]
 #[serde(rename = "default")]
-pub struct Default(pub String);
+pub struct Default {
+    #[serde(rename = "@code")]
+    pub code: Option<bool>,
+    #[serde(rename = "#text")]
+    pub value: Option<String>,
+}
 
 #[derive(Debug, Deserialize, PartialEq, Clone)]
 #[serde(rename = "min")]

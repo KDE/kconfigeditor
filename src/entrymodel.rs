@@ -399,7 +399,15 @@ impl entrymodel::EntryModel {
 
                     let default_value = match &entry.default {
                         None => QVariant::default(),
-                        Some(defs) => QVariant::from(&QString::from(&defs[0].0.clone())),
+                        Some(defs) => {
+                            if defs[0].code.unwrap_or_default() {
+                                QVariant::default()
+                            } else {
+                                QVariant::from(&QString::from(
+                                    &defs[0].value.clone().unwrap_or_default(),
+                                ))
+                            }
+                        }
                     };
 
                     return match entry.the_type {
@@ -711,7 +719,13 @@ impl entrymodel::EntryModel {
     {
         let default_value = match &entry.default {
             None => QVariant::default(),
-            Some(defs) => QVariant::from(&QString::from(&defs[0].0.clone())),
+            Some(defs) => {
+                if defs[0].code.unwrap_or_default() {
+                    QVariant::default()
+                } else {
+                    QVariant::from(&QString::from(&defs[0].value.clone().unwrap_or_default()))
+                }
+            }
         };
 
         let value: T = default_value.value_or_default();
@@ -722,7 +736,9 @@ impl entrymodel::EntryModel {
     fn default_value_int_list(entry: &Entry) -> QVariant {
         match &entry.default {
             None => QVariant::default(),
-            Some(defs) => QVariant::from(&string_to_int_list(&QString::from(defs[0].0.clone()))),
+            Some(defs) => QVariant::from(&string_to_int_list(&QString::from(
+                defs[0].value.clone().unwrap_or_default(),
+            ))),
         }
     }
 
