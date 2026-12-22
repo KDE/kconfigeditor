@@ -17,8 +17,8 @@ BaseDelegate {
     innerItem: TextField {
         id: pathListText
 
-        text: pathListDelegate.value.join(";")
+        text: pathListDelegate.value.join(",")
 
-        onTextEdited: pathListDelegate.value = text.split(";")
+        onTextEdited: pathListDelegate.value = text.split(",")
     }
 }
