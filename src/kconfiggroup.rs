@@ -22,7 +22,11 @@ mod ffi {
         type WriteConfigFlag;
         type WriteConfigFlags = super::WriteConfigFlags;
 
+        #[rust_name = "read_entry_string"]
         fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QString) -> QString;
+
+        #[rust_name = "read_entry_int"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &i32) -> i32;
 
         fn writeEntry(
             self: &mut KConfigGroup,

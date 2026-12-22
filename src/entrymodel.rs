@@ -15,6 +15,7 @@ use std::fs;
 use crate::config;
 use crate::config::{Entry, Group, Kcfg, Label, Type};
 use crate::util;
+use crate::{KConfig, OpenFlags};
 
 #[cxx_qt::bridge]
 mod entrymodel {
@@ -87,6 +88,14 @@ mod entrymodel {
 
         #[rust_name = "read_entry_int"]
         fn readEntry(file: &QString, group: &QString, key: &QString, defaultValue: i32) -> i32;
+
+        #[rust_name = "read_entry_int_default"]
+        fn readEntryDefault(
+            file: &QString,
+            group: &QString,
+            key: &QString,
+            defaultValue: i32,
+        ) -> i32;
 
         #[rust_name = "read_entry_uint"]
         fn readEntry(file: &QString, group: &QString, key: &QString, defaultValue: u32) -> u32;
@@ -415,7 +424,7 @@ impl entrymodel::EntryModel {
                             &self.file_name,
                             &self.group_name,
                             &QString::from(key),
-                            default_value.value_or_default(),
+                            builtin_default_int(&entry),
                         )),
                         Type::UInt => QVariant::from(&read_entry_uint(
                             &self.file_name,
@@ -582,8 +591,25 @@ impl entrymodel::EntryModel {
                     return QVariant::from(&names);
                 }
                 EntryRoles::DefaultValue => {
+                    let key = entry
+                        .key
+                        .clone()
+                        .unwrap_or(entry.name.clone().unwrap_or_default());
+
                     return match entry.the_type {
-                        Type::Int => Self::default_value::<i32>(entry),
+                        Type::Int => {
+                            let mut config = KConfig::from(&self.file_name, OpenFlags::FullConfig);
+                            config.as_mut().unwrap().set_read_defaults(true);
+
+                            let group = config.group(&self.group_name);
+
+                            QVariant::from(
+                                &group.read_entry_int(
+                                    &QString::from(key),
+                                    &builtin_default_int(entry),
+                                ),
+                            )
+                        }
                         Type::UInt => Self::default_value::<u32>(entry),
                         Type::String => Self::default_value::<QString>(entry),
                         Type::Bool => Self::default_value::<bool>(entry),
@@ -823,6 +849,24 @@ impl entrymodel::EntryModel {
             roles.append(EntryRoles::Value.repr);
             self.as_mut()
                 .data_changed(&model_index, &model_index, &roles);
+        }
+    }
+}
+
+fn builtin_default_int(entry: &Entry) -> i32 {
+    match &entry.default {
+        None => 0,
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                0
+            } else {
+                defs[0]
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .parse::<i32>()
+                    .unwrap_or_default()
+            }
         }
     }
 }

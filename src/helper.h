@@ -23,6 +23,14 @@ T readEntry(const QString &file, const QString &group, const QString &key, T def
 }
 
 template<typename T>
+T readEntryDefault(const QString &file, const QString &group, const QString &key, T defaultValue)
+{
+    KConfig c(file);
+    c.setReadDefaults(true);
+    return c.group(group).readEntry<T>(key, defaultValue);
+}
+
+template<typename T>
 T readEntry(const QString &file, const QString &group, const QString &key, const T &defaultValue)
 {
     KConfig c(file);

@@ -102,6 +102,7 @@ mod ffi {
 
         fn setLocale(self: Pin<&mut KConfig>, locale: &QString) -> bool;
 
+        #[rust_name = "set_read_defaults"]
         fn setReadDefaults(self: Pin<&mut KConfig>, readDefaults: bool);
 
         fn readDefaults(self: &KConfig) -> bool;
