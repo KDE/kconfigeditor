@@ -35,9 +35,12 @@ QVariant readIntListEntryAsVariant(const QString &file, const QString &group, co
 
 QList<int> stringToIntList(const QString &s);
 
-void writeEntry(const QString &file, const QString &group, const QString &key, const QVariant &value);
-
-void writeEntry(const QString &file, const QString &group, const QString &key, const QList<int> &value);
+template<typename T>
+void writeEntry(const QString &file, const QString &group, const QString &key, const T &value)
+{
+    KConfig c(file);
+    c.group(group).writeEntry(key, value);
+}
 
 void writePathEntry(const QString &file, const QString &group, const QString &key, const QString &value);
 

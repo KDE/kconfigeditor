@@ -41,18 +41,6 @@ void doSelfTest()
     QTimer::singleShot(std::chrono::milliseconds(500), qApp, &QCoreApplication::quit);
 }
 
-void writeEntry(const QString &file, const QString &group, const QString &key, const QVariant &value)
-{
-    KConfig c(file);
-    c.group(group).writeEntry(key, value);
-}
-
-void writeEntry(const QString &file, const QString &group, const QString &key, const QList<int> &value)
-{
-    KConfig c(file);
-    c.group(group).writeEntry(key, value);
-}
-
 void writePathEntry(const QString &file, const QString &group, const QString &key, const QString &value)
 {
     KConfig c(file);

@@ -202,6 +202,9 @@ mod entrymodel {
         #[rust_name = "write_int_list_entry"]
         fn writeEntry(file: &QString, group: &QString, key: &QString, value: &QList_i32);
 
+        #[rust_name = "write_font_entry"]
+        fn writeEntry(file: &QString, group: &QString, key: &QString, value: &QFont);
+
         #[rust_name = "string_to_int_list"]
         fn stringToIntList(s: &QString) -> QList_i32;
 
@@ -404,12 +407,15 @@ impl entrymodel::EntryModel {
                             &QString::from(key),
                             default_value.value_or_default(),
                         )),
-                        Type::Font => QVariant::from(&read_entry_font(
-                            &self.file_name,
-                            &self.group_name,
-                            &QString::from(key),
-                            default_value.value_or_default(),
-                        )),
+                        Type::Font => QVariant::from(
+                            &read_entry_font(
+                                &self.file_name,
+                                &self.group_name,
+                                &QString::from(key),
+                                default_value.value_or_default(),
+                            )
+                            .to_qstring(),
+                        ),
                         Type::IntList => read_entry_int_list_as_variant(
                             &self.file_name,
                             &self.group_name,
@@ -553,7 +559,7 @@ impl entrymodel::EntryModel {
                         Type::UInt => Self::default_value::<u32>(entry),
                         Type::String => Self::default_value::<QString>(entry),
                         Type::Bool => Self::default_value::<bool>(entry),
-                        Type::Font => QVariant::default(), //Self::default_value::<QFont>(entry),
+                        Type::Font => Self::default_value::<QString>(entry),
                         Type::IntList => Self::default_value_int_list(entry),
                         Type::StringList => Self::default_value::<QStringList>(entry),
                         Type::DateTime => Self::default_value::<QDateTime>(entry),
@@ -654,6 +660,16 @@ impl entrymodel::EntryModel {
                         &self.group_name,
                         &QString::from(key),
                         &value.value_or_default(),
+                    );
+                } else if entry.the_type == Type::Font {
+                    let mut font = QFont::default();
+                    font.from_string(&value.value_or_default());
+
+                    write_font_entry(
+                        &self.file_name,
+                        &self.group_name,
+                        &QString::from(key),
+                        &font,
                     );
                 } else {
                     write_entry(
