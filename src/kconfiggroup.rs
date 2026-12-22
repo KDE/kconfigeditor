@@ -14,6 +14,9 @@ mod ffi {
         include!("cxx-qt-lib/qstringlist.h");
         type QStringList = cxx_qt_lib::QStringList;
 
+        include!("cxx-qt-lib/qlist.h");
+        type QList_i32 = cxx_qt_lib::QList<i32>;
+
         include!("kconfig.h");
         type KConfig = crate::kconfig::KConfig;
 
@@ -27,6 +30,15 @@ mod ffi {
 
         #[rust_name = "read_entry_int"]
         fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &i32) -> i32;
+
+        #[rust_name = "read_entry_uint"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &u32) -> u32;
+
+        #[rust_name = "read_entry_bool"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &bool) -> bool;
+
+        #[rust_name = "read_entry_int_list"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QList_i32) -> QList_i32;
 
         fn writeEntry(
             self: &mut KConfigGroup,

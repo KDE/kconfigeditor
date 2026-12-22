@@ -430,19 +430,19 @@ impl entrymodel::EntryModel {
                             &self.file_name,
                             &self.group_name,
                             &QString::from(key),
-                            default_value.value_or_default(),
+                            builtin_default_uint(&entry),
                         )),
                         Type::String => QVariant::from(&read_entry_string(
                             &self.file_name,
                             &self.group_name,
                             &QString::from(key),
-                            &default_value.value_or_default(),
+                            &builtin_default_string(&entry),
                         )),
                         Type::Bool => QVariant::from(&read_entry_bool(
                             &self.file_name,
                             &self.group_name,
                             &QString::from(key),
-                            default_value.value_or_default(),
+                            builtin_default_bool(&entry),
                         )),
                         Type::Font => QVariant::from(
                             &read_entry_font(
@@ -596,25 +596,31 @@ impl entrymodel::EntryModel {
                         .clone()
                         .unwrap_or(entry.name.clone().unwrap_or_default());
 
+                    let mut config = KConfig::from(&self.file_name, OpenFlags::FullConfig);
+                    config.as_mut().unwrap().set_read_defaults(true);
+
+                    let group = config.group(&self.group_name);
+
                     return match entry.the_type {
-                        Type::Int => {
-                            let mut config = KConfig::from(&self.file_name, OpenFlags::FullConfig);
-                            config.as_mut().unwrap().set_read_defaults(true);
-
-                            let group = config.group(&self.group_name);
-
-                            QVariant::from(
-                                &group.read_entry_int(
-                                    &QString::from(key),
-                                    &builtin_default_int(entry),
-                                ),
-                            )
-                        }
-                        Type::UInt => Self::default_value::<u32>(entry),
-                        Type::String => Self::default_value::<QString>(entry),
-                        Type::Bool => Self::default_value::<bool>(entry),
+                        Type::Int => QVariant::from(
+                            &group.read_entry_int(&QString::from(key), &builtin_default_int(entry)),
+                        ),
+                        Type::UInt => QVariant::from(
+                            &group.read_entry_uint(&QString::from(key), &builtin_default_uint(entry)),
+                        ),
+                        Type::String => QVariant::from(&group.read_entry_string(
+                            &QString::from(key),
+                            &builtin_default_string(entry),
+                        )),
+                        Type::Bool => QVariant::from(
+                            &group
+                                .read_entry_bool(&QString::from(key), &builtin_default_bool(entry)),
+                        ),
+                        Type::IntList => QVariant::from(&group.read_entry_int_list(
+                            &QString::from(key),
+                            &builtin_default_int_list(entry),
+                        )),
                         Type::Font => Self::default_value::<QString>(entry),
-                        Type::IntList => Self::default_value_int_list(entry),
                         Type::StringList => Self::default_value::<QStringList>(entry),
                         Type::DateTime => Self::default_value::<QDateTime>(entry),
                         Type::Enum => Self::default_value::<QString>(entry),
@@ -866,6 +872,70 @@ fn builtin_default_int(entry: &Entry) -> i32 {
                     .unwrap_or_default()
                     .parse::<i32>()
                     .unwrap_or_default()
+            }
+        }
+    }
+}
+
+fn builtin_default_uint(entry: &Entry) -> u32 {
+    match &entry.default {
+        None => 0,
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                0
+            } else {
+                defs[0]
+                .value
+                .clone()
+                .unwrap_or_default()
+                .parse::<u32>()
+                .unwrap_or_default()
+            }
+        }
+    }
+}
+
+fn builtin_default_string(entry: &Entry) -> QString {
+    match &entry.default {
+        None => QString::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QString::default()
+            } else {
+                defs[0].value.clone().unwrap_or_default().into()
+            }
+        }
+    }
+}
+
+fn builtin_default_bool(entry: &Entry) -> bool {
+    match &entry.default {
+        None => false,
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                false
+            } else {
+                QVariant::from(&QString::from(&defs[0].value.clone().unwrap_or_default()))
+                    .value_or_default()
+            }
+        }
+    }
+}
+
+fn builtin_default_int_list(entry: &Entry) -> QList_i32 {
+    match &entry.default {
+        None => QList_i32::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QList_i32::default()
+            } else {
+                defs[0]
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .split(",")
+                    .map(|s| s.parse::<i32>().unwrap_or_default())
+                    .collect()
             }
         }
     }
