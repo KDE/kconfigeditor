@@ -199,6 +199,12 @@ mod entrymodel {
         #[rust_name = "write_path_list_entry"]
         fn writePathListEntry(file: &QString, group: &QString, key: &QString, value: &QStringList);
 
+        #[rust_name = "write_int_list_entry"]
+        fn writeEntry(file: &QString, group: &QString, key: &QString, value: &QList_i32);
+
+        #[rust_name = "string_to_int_list"]
+        fn stringToIntList(s: &QString) -> QList_i32;
+
     }
 
     #[qenum(EntryModel)]
@@ -548,7 +554,7 @@ impl entrymodel::EntryModel {
                         Type::String => Self::default_value::<QString>(entry),
                         Type::Bool => Self::default_value::<bool>(entry),
                         Type::Font => QVariant::default(), //Self::default_value::<QFont>(entry),
-                        Type::IntList => Self::default_value::<QList_i32>(entry),
+                        Type::IntList => Self::default_value_int_list(entry),
                         Type::StringList => Self::default_value::<QStringList>(entry),
                         Type::DateTime => Self::default_value::<QDateTime>(entry),
                         Type::Enum => Self::default_value::<QString>(entry),
@@ -642,6 +648,13 @@ impl entrymodel::EntryModel {
                         &QString::from(key),
                         &value.value_or_default(),
                     );
+                } else if entry.the_type == Type::IntList {
+                    write_int_list_entry(
+                        &self.file_name,
+                        &self.group_name,
+                        &QString::from(key),
+                        &value.value_or_default(),
+                    );
                 } else {
                     write_entry(
                         &self.file_name,
@@ -668,6 +681,13 @@ impl entrymodel::EntryModel {
         let value: T = default_value.value_or_default();
 
         QVariant::from(&value)
+    }
+
+    fn default_value_int_list(entry: &Entry) -> QVariant {
+        match &entry.default {
+            None => QVariant::default(),
+            Some(defs) => QVariant::from(&string_to_int_list(&QString::from(defs[0].0.clone()))),
+        }
     }
 
     fn role_names(&self) -> QHash_i32_QByteArray {

@@ -12,7 +12,7 @@ BaseDelegate {
     required property list<int> value
     required property list<int> defaultValue
 
-    isDefault: intListText.text === intListDelegate.defaultValue
+    isDefault: intListText.text === intListDelegate.defaultValue.join(",")
 
     innerItem: TextField {
         id: intListText

@@ -20,14 +20,20 @@ QString readPathEntry(const QString &file, const QString &group, const QString &
 // return it as a QVariant holding a QList<int>
 QVariant readIntListEntryAsVariant(const QString &file, const QString &group, const QString &key, const QString &defaultValueString)
 {
-    QList<int> defaultValue;
-
-    for (const auto s : qTokenize(defaultValueString, u',')) {
-        defaultValue << s.toInt();
-    }
+    QList<int> defaultValue = stringToIntList(defaultValueString);
 
     KConfig c(file);
     return QVariant::fromValue<QList<int>>(c.group(group).readEntry(key, defaultValue));
+}
+
+QList<int> stringToIntList(const QString &s)
+{
+    QList<int> ret;
+
+    for (const auto s : qTokenize(s, u',')) {
+        ret << s.toInt();
+    }
+    return ret;
 }
 
 void doSelfTest()
@@ -36,6 +42,12 @@ void doSelfTest()
 }
 
 void writeEntry(const QString &file, const QString &group, const QString &key, const QVariant &value)
+{
+    KConfig c(file);
+    c.group(group).writeEntry(key, value);
+}
+
+void writeEntry(const QString &file, const QString &group, const QString &key, const QList<int> &value)
 {
     KConfig c(file);
     c.group(group).writeEntry(key, value);
