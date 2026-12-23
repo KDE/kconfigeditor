@@ -14,6 +14,39 @@ mod ffi {
         include!("cxx-qt-lib/qstringlist.h");
         type QStringList = cxx_qt_lib::QStringList;
 
+        include!("cxx-qt-lib/qvariant.h");
+        type QVariant = cxx_qt_lib::QVariant;
+
+        include!("cxx-qt-lib/qrect.h");
+        type QRect = cxx_qt_lib::QRect;
+
+        include!("cxx-qt-lib/qrectf.h");
+        type QRectF = cxx_qt_lib::QRectF;
+
+        include!("cxx-qt-lib/qfont.h");
+        type QFont = cxx_qt_lib::QFont;
+
+        include!("cxx-qt-lib/qcolor.h");
+        type QColor = cxx_qt_lib::QColor;
+
+        include!("cxx-qt-lib/qsize.h");
+        type QSize = cxx_qt_lib::QSize;
+
+        include!("cxx-qt-lib/qsizef.h");
+        type QSizeF = cxx_qt_lib::QSizeF;
+
+        include!("cxx-qt-lib/qpoint.h");
+        type QPoint = cxx_qt_lib::QPoint;
+
+        include!("cxx-qt-lib/qpointf.h");
+        type QPointF = cxx_qt_lib::QPointF;
+
+        include!("cxx-qt-lib/qdatetime.h");
+        type QDateTime = cxx_qt_lib::QDateTime;
+
+        include!("cxx-qt-lib/qtime.h");
+        type QTime = cxx_qt_lib::QTime;
+
         include!("cxx-qt-lib/qlist.h");
         type QList_i32 = cxx_qt_lib::QList<i32>;
 
@@ -40,8 +73,57 @@ mod ffi {
         #[rust_name = "read_entry_bool"]
         fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &bool) -> bool;
 
+        #[rust_name = "read_entry_variant"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QVariant) -> QVariant;
+
         #[rust_name = "read_entry_int_list"]
         fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QList_i32) -> QList_i32;
+
+        #[rust_name = "read_entry_longlong"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &i64) -> i64;
+
+        #[rust_name = "read_entry_ulonglong"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &u64) -> u64;
+
+        #[rust_name = "read_entry_path_list"]
+        fn readPathEntry(self: &KConfigGroup, key: &QString, aDefault: &QStringList)
+            -> QStringList;
+
+        #[rust_name = "read_entry_path"]
+        fn readPathEntry(self: &KConfigGroup, key: &QString, aDefault: &QString) -> QString;
+
+        #[rust_name = "read_entry_double"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &f64) -> f64;
+
+        #[rust_name = "read_entry_rect"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QRect) -> QRect;
+
+        #[rust_name = "read_entry_rectf"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QRectF) -> QRectF;
+
+        #[rust_name = "read_entry_size"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QSize) -> QSize;
+
+        #[rust_name = "read_entry_sizef"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QSizeF) -> QSizeF;
+
+        #[rust_name = "read_entry_point"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QPoint) -> QPoint;
+
+        #[rust_name = "read_entry_pointf"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QPointF) -> QPointF;
+
+        #[rust_name = "read_entry_time"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QTime) -> QTime;
+
+        #[rust_name = "read_entry_color"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QColor) -> QColor;
+
+        #[rust_name = "read_entry_datetime"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QDateTime) -> QDateTime;
+
+        #[rust_name = "read_entry_font"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QFont) -> QFont;
 
         fn writeEntry(
             self: &mut KConfigGroup,

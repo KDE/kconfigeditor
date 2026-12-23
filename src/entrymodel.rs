@@ -671,125 +671,69 @@ impl entrymodel::EntryModel {
             Type::Bool => {
                 QVariant::from(&group.read_entry_bool(&key, &builtin_default_bool(&entry)))
             }
-            // Type::Font => QVariant::from(
-            //     &read_entry_font(
-            //         &self.file_name,
-            //         &self.group_name,
-            //         key,
-            //         default_value.value_or_default(),
-            //     )
-            //     .to_qstring(),
-            // ),
+            Type::Font => {
+                QVariant::from(&group.read_entry_font(&key, &builtin_default_font(&entry)))
+            }
             Type::IntList => {
                 QVariant::from(&group.read_entry_int_list(&key, &builtin_default_int_list(&entry)))
             }
             Type::StringList => QVariant::from(
                 &group.read_entry_string_list(&key, &builtin_default_string_list(&entry)),
             ),
-            // Type::DateTime => QVariant::from(&read_entry_datetime(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Enum => QVariant::from(&read_entry_string(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     &default_value.value_or_default(),
-            // )),
-            // Type::PathList => QVariant::from(&read_entry_string_list(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Path => QVariant::from(&read_entry_path(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     &default_value.value_or_default(),
-            // )),
-            // Type::Double => QVariant::from(&read_entry_double(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Color => QVariant::from(&read_entry_color(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Rect => QVariant::from(&read_entry_rect(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::LongLong => QVariant::from(&read_entry_longlong(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Size => QVariant::from(&read_entry_size(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Point => QVariant::from(&read_entry_point(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Url => QVariant::from(&read_entry_url(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Password => QVariant::from(&read_entry_string(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     &default_value.value_or_default(),
-            // )),
-            // Type::ULongLong => QVariant::from(&read_entry_ulonglong(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::RectF => QVariant::from(&read_entry_rectf(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::SizeF => QVariant::from(&read_entry_sizef(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::PointF => QVariant::from(&read_entry_pointf(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::Time => QVariant::from(&read_entry_time(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
-            // Type::UrlList => QVariant::default(),
-            _ => QVariant::default(),
+            Type::DateTime => {
+                QVariant::from(&group.read_entry_datetime(&key, &builtin_default_datetime(&entry)))
+            }
+            Type::Enum => {
+                QVariant::from(&group.read_entry_string(&key, &builtin_default_string(&entry)))
+            }
+            Type::PathList => QVariant::from(
+                &group.read_entry_path_list(&key, &builtin_default_string_list(&entry)),
+            ),
+            Type::Path => {
+                QVariant::from(&group.read_entry_path(&key, &builtin_default_string(&entry)))
+            }
+            Type::Double => {
+                QVariant::from(&group.read_entry_double(&key, &builtin_default_double(&entry)))
+            }
+            Type::Color => {
+                QVariant::from(&group.read_entry_color(&key, &builtin_default_color(&entry)))
+            }
+            Type::Rect => {
+                QVariant::from(&group.read_entry_rect(&key, &builtin_default_rect(&entry)))
+            }
+            Type::LongLong => {
+                QVariant::from(&group.read_entry_longlong(&key, &builtin_default_longlong(&entry)))
+            }
+            Type::Size => {
+                QVariant::from(&group.read_entry_size(&key, &builtin_default_size(&entry)))
+            }
+            Type::Point => {
+                QVariant::from(&group.read_entry_point(&key, &builtin_default_point(&entry)))
+            }
+            Type::Url => {
+                QVariant::from(&group.read_entry_string(&key, &builtin_default_string(&entry)))
+            }
+            Type::Password => {
+                QVariant::from(&group.read_entry_string(&key, &builtin_default_string(&entry)))
+            }
+            Type::ULongLong => QVariant::from(
+                &group.read_entry_ulonglong(&key, &builtin_default_ulonglong(&entry)),
+            ),
+            Type::RectF => {
+                QVariant::from(&group.read_entry_rectf(&key, &builtin_default_rectf(&entry)))
+            }
+            Type::SizeF => {
+                QVariant::from(&group.read_entry_sizef(&key, &builtin_default_sizef(&entry)))
+            }
+            Type::PointF => {
+                QVariant::from(&group.read_entry_pointf(&key, &builtin_default_pointf(&entry)))
+            }
+            Type::Time => {
+                QVariant::from(&group.read_entry_time(&key, &builtin_default_time(&entry)))
+            }
+            Type::UrlList => QVariant::from(
+                &group.read_entry_string_list(&key, &builtin_default_string_list(&entry)),
+            ),
         };
     }
 }
@@ -824,6 +768,60 @@ fn builtin_default_uint(entry: &Entry) -> u32 {
                     .clone()
                     .unwrap_or_default()
                     .parse::<u32>()
+                    .unwrap_or_default()
+            }
+        }
+    }
+}
+
+fn builtin_default_double(entry: &Entry) -> f64 {
+    match &entry.default {
+        None => 0.0,
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                0.0
+            } else {
+                defs[0]
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .parse::<f64>()
+                    .unwrap_or_default()
+            }
+        }
+    }
+}
+
+fn builtin_default_longlong(entry: &Entry) -> i64 {
+    match &entry.default {
+        None => 0,
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                0
+            } else {
+                defs[0]
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .parse::<i64>()
+                    .unwrap_or_default()
+            }
+        }
+    }
+}
+
+fn builtin_default_ulonglong(entry: &Entry) -> u64 {
+    match &entry.default {
+        None => 0,
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                0
+            } else {
+                defs[0]
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .parse::<u64>()
                     .unwrap_or_default()
             }
         }
@@ -890,6 +888,136 @@ fn builtin_default_string_list(entry: &Entry) -> QStringList {
                     .split(",")
                     .map(|s| QString::from(s))
                     .collect()
+            }
+        }
+    }
+}
+
+fn builtin_default_datetime(entry: &Entry) -> QDateTime {
+    match &entry.default {
+        None => QDateTime::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QDateTime::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_color(entry: &Entry) -> QColor {
+    match &entry.default {
+        None => QColor::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QColor::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_font(entry: &Entry) -> QFont {
+    match &entry.default {
+        None => QFont::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QFont::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_rect(entry: &Entry) -> QRect {
+    match &entry.default {
+        None => QRect::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QRect::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_rectf(entry: &Entry) -> QRectF {
+    match &entry.default {
+        None => QRectF::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QRectF::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_size(entry: &Entry) -> QSize {
+    match &entry.default {
+        None => QSize::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QSize::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_sizef(entry: &Entry) -> QSizeF {
+    match &entry.default {
+        None => QSizeF::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QSizeF::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_point(entry: &Entry) -> QPoint {
+    match &entry.default {
+        None => QPoint::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QPoint::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_pointf(entry: &Entry) -> QPointF {
+    match &entry.default {
+        None => QPointF::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QPointF::default()
+            } else {
+                todo!();
+            }
+        }
+    }
+}
+
+fn builtin_default_time(entry: &Entry) -> QTime {
+    match &entry.default {
+        None => QTime::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QTime::default()
+            } else {
+                todo!();
             }
         }
     }
