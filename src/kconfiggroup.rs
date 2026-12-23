@@ -28,6 +28,9 @@ mod ffi {
         #[rust_name = "read_entry_string"]
         fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QString) -> QString;
 
+        #[rust_name = "read_entry_string_list"]
+        fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &QStringList) -> QStringList;
+
         #[rust_name = "read_entry_int"]
         fn readEntry(self: &KConfigGroup, key: &QString, aDefault: &i32) -> i32;
 

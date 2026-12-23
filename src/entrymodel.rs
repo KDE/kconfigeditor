@@ -683,12 +683,9 @@ impl entrymodel::EntryModel {
             Type::IntList => {
                 QVariant::from(&group.read_entry_int_list(&key, &builtin_default_int_list(&entry)))
             }
-            // Type::StringList => QVariant::from(&read_entry_string_list(
-            //     &self.file_name,
-            //     &self.group_name,
-            //     key,
-            //     default_value.value_or_default(),
-            // )),
+            Type::StringList => QVariant::from(
+                &group.read_entry_string_list(&key, &builtin_default_string_list(&entry)),
+            ),
             // Type::DateTime => QVariant::from(&read_entry_datetime(
             //     &self.file_name,
             //     &self.group_name,
@@ -873,6 +870,25 @@ fn builtin_default_int_list(entry: &Entry) -> QList_i32 {
                     .unwrap_or_default()
                     .split(",")
                     .map(|s| s.parse::<i32>().unwrap_or_default())
+                    .collect()
+            }
+        }
+    }
+}
+
+fn builtin_default_string_list(entry: &Entry) -> QStringList {
+    match &entry.default {
+        None => QStringList::default(),
+        Some(defs) => {
+            if defs[0].code.unwrap_or_default() {
+                QStringList::default()
+            } else {
+                defs[0]
+                    .value
+                    .clone()
+                    .unwrap_or_default()
+                    .split(",")
+                    .map(|s| QString::from(s))
                     .collect()
             }
         }
