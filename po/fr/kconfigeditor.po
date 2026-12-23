@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kconfigeditor\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-29 14:20+0000\n"
+"POT-Creation-Date: 2026-12-22 16:31+0000\n"
 "PO-Revision-Date: 2026-11-29 04:31+0000\n"
 "Last-Translator: KDE Francophone <kde-francophone@kde.org>\n"
 "Language-Team: KDE Francophone <kde-francophone@kde.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 msgid "Apps"
 msgstr ""
 
-#: qml/BaseDelegate.qml:56
+#: qml/BaseDelegate.qml:57
 #, kde-format
 msgid "Revert to default"
 msgstr ""
