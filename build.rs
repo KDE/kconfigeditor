@@ -62,6 +62,15 @@ fn main() {
                 });
             }
         }
+
+        if sanitizer == "undefined" {
+            unsafe {
+                builder = builder.cc_builder(|cc| {
+                    cc.flag("-fsanitize=undefined");
+                    println!("cargo::rustc-link-lib=ubsan")
+                });
+            }
+        }
     }
 
     builder = link_libraries(builder);
