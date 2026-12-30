@@ -22,11 +22,10 @@ find_package(KF6 REQUIRED COMPONENTS Kirigami Config I18n)
 ecm_find_qmlmodule(org.kde.kquickcontrols)
 ecm_find_qmlmodule(org.kde.ki18n)
 
-if ("address" IN_LIST ECM_ENABLE_SANITIZERS)
-    set(ENV{KCONFIGEDITOR_ENABLE_ASAN} 1)
-endif()
-
 corrosion_import_crate(MANIFEST_PATH Cargo.toml)
+
+list(JOIN ECM_ENABLE_SANITIZERS ":" sanitizers)
+corrosion_set_env_vars(kconfigeditor KCONFIGEDITOR_SANITIZERS=${sanitizers})
 
 corrosion_install(TARGETS kconfigeditor ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 

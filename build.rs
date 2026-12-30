@@ -51,12 +51,16 @@ fn main() {
     .cpp_file("src/kconfig.cpp")
     .cpp_file("src/kconfiggroup.cpp");
 
-    if env::var("KCONFIGEDITOR_ENABLE_ASAN").is_ok() {
-        unsafe {
-            builder = builder.cc_builder(|cc| {
-                cc.flag("-fsanitize=address");
-                println!("cargo::rustc-link-lib=asan")
-            });
+    let sanitizers = env::var("KCONFIGEDITOR_SANITIZERS").unwrap_or_default();
+
+    for sanitizer in sanitizers.split(":") {
+        if sanitizer == "address" {
+            unsafe {
+                builder = builder.cc_builder(|cc| {
+                    cc.flag("-fsanitize=address");
+                    println!("cargo::rustc-link-lib=asan")
+                });
+            }
         }
     }
 
